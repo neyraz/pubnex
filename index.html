@@ -26,6 +26,7 @@ a{color:var(--violet)}
 :focus-visible{outline:3px solid var(--saf);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{const t=JSON.parse(localStorage.getItem('pr.theme'));if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
 
@@ -35,6 +36,10 @@ header .in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(24px,4
 header h1{font:700 clamp(32px,5vw,46px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px}
 header p{margin:0;max-width:60ch;color:#d9cdea}
 header svg{position:absolute;inset:0;width:100%;height:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.hbtn{min-height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,8,36,.55);color:#fff;padding:6px 14px;cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,.16)}
 </style>
 <header>
  <svg aria-hidden="true">
@@ -54,7 +59,8 @@ header svg{position:absolute;inset:0;width:100%;height:100%}
   <rect width="100%" height="100%" fill="url(#pg)" mask="url(#m)"/>
  </svg>
  <div class="in">
-  <h1>Paper Radar</h1>
+  <div class="top"><h1>Paper Radar</h1>
+   <div class="hbtns"><button class="hbtn" id="sideBtn" aria-controls="controls">Show settings</button><button class="hbtn" id="themeBtn" title="Switch between automatic, light and dark colours">Theme: Auto</button></div></div>
   <p>New preprints and journal articles on bacterial cell walls and antibiotic resistance. Edit the keyword lists to follow any topic.</p>
  </div>
 </header>
@@ -62,7 +68,8 @@ header svg{position:absolute;inset:0;width:100%;height:100%}
 <style>
 main{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 64px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{order:2}}
-.jump{display:none;font-size:14px}@media(max-width:860px){.jump{display:inline}}
+main.noside{grid-template-columns:minmax(0,1fr)}main.noside aside{display:none}
+@media(min-width:861px){#jump{display:none}}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
 @media(min-width:861px){aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
 aside h2{font-size:15px;font-weight:600;margin:18px 0 8px}aside h2:first-child{margin-top:0}
@@ -84,7 +91,7 @@ details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;di
 .bar i{display:block;height:100%;width:0;background:var(--saf);transition:width .3s}
 #status{font-size:14px;color:var(--mute);margin-top:6px;min-height:21px}
 </style>
-<main>
+<main id="main">
 <aside id="controls">
  <h2>Time window</h2>
  <select id="range" aria-label="Time window">
@@ -158,7 +165,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 </style>
 <section id="results" aria-live="polite">
  <h2 class="sum" id="sum">Getting the latest papers…</h2>
- <p class="sub"><span id="subline">This takes a few seconds the first time.</span> <a class="jump" href="#controls">Settings ↓</a></p>
+ <p class="sub"><span id="subline">This takes a few seconds the first time.</span> <button class="btn small" id="jump">Settings</button></p>
  <div class="tools">
   <input type="search" id="q" placeholder="Search within results (title, author, abstract)" aria-label="Search within results">
   <select id="kind" aria-label="Type"><option value="all">Preprints + articles</option><option value="pre">Preprints only</option><option value="jour">Journal articles only</option></select>
@@ -513,6 +520,25 @@ $('copyAll').onclick = async () => {
  try { await navigator.clipboard.writeText(txt); $('copyAll').textContent = 'Copied'; } catch { $('copyAll').textContent = 'Copy failed'; }
  setTimeout(() => $('copyAll').textContent = 'Copy list', 1500);
 };
+
+/* ---------- theme + settings panel ---------- */
+const THEMES = ['auto','light','dark'], TNAME = {auto:'Auto', light:'Light', dark:'Dark'};
+let theme = store.get('theme', 'auto');
+function applyTheme(){
+ if (theme === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme;
+ $('themeBtn').textContent = 'Theme: ' + TNAME[theme];
+}
+$('themeBtn').onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; store.set('theme', theme); applyTheme(); };
+let side = store.get('side', false);           // settings panel hidden by default
+function applySide(){
+ $('main').classList.toggle('noside', !side);
+ $('sideBtn').textContent = side ? 'Hide settings' : 'Show settings';
+ $('sideBtn').setAttribute('aria-expanded', side);
+ $('jump').textContent = side ? 'Hide settings' : 'Settings';
+}
+const toggleSide = () => { side = !side; store.set('side', side); applySide(); if (side && innerWidth <= 860) $('controls').scrollIntoView({behavior:'smooth'}); };
+$('sideBtn').onclick = toggleSide; $('jump').onclick = toggleSide;
+applyTheme(); applySide();
 
 render();
 run();   // fetch automatically when the app opens
