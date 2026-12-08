@@ -23,8 +23,9 @@ If your GitHub username isn't `neyraz`, replace it everywhere below and in `READ
 ### 2. Upload the files
 1. On the new, empty repository page, click the link **uploading an existing file**.
 2. Unzip `pubnex.zip` on your computer.
-3. Open the unzipped `pubnex` folder and select these files: `index.html`, `logo.svg`, `screenshot.png`, `README.md`, `LICENSE`.
-4. Drag them all into the upload box on the GitHub page.
+3. Open the unzipped `pubnex` folder and select everything in it **except `HOW_TO_UPLOAD.md`**:
+   `index.html`, `manifest.webmanifest`, `sw.js`, `logo.svg`, `screenshot.png`, `README.md`, `LICENSE` and the **`icons` folder**.
+4. Drag them all into the upload box on the GitHub page. Chrome and Edge upload a dragged folder with its contents, keeping the `icons/` folder name.
 5. In "Commit changes" at the bottom, type a message such as `First version of PubNEX`.
 6. Click **Commit changes**.
 
@@ -53,7 +54,7 @@ Run these commands from inside the unzipped `pubnex` folder. First create the em
 
 ```
 git init
-git add index.html logo.svg screenshot.png README.md LICENSE
+git add index.html manifest.webmanifest sw.js logo.svg screenshot.png README.md LICENSE icons
 git commit -m "First version of PubNEX"
 git branch -M main
 git remote add origin https://github.com/neyraz/pubnex.git
@@ -74,5 +75,7 @@ git push
 
 ## Good to know
 - **`index.html` is the app.** GitHub Pages opens the file with this name automatically. Keep the name.
+- **Installing as an app only works from the website** (`https://neyraz.github.io/pubnex/`), not from a file opened on your computer. Browsers allow installing only from secure web addresses.
+- **After updating `index.html`**, an installed app picks up the new version the next time it's opened with an internet connection.
 - The app works on GitHub Pages because bioRxiv and Europe PMC allow any website to read their public data.
 - Your stars, read marks and settings are saved separately in each browser. They aren't stored on GitHub, and visitors never see them.

@@ -2,9 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f0fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221d2e" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PubNEX">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>PubNEX</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' role='img' aria-label='PubNEX logo: a lit torch rising from an open book'%3E %3Cdefs%3E %3ClinearGradient id='pnxFlame' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='#ff4f5e'/%3E%3Cstop offset='1' stop-color='#ff9f1c'/%3E%3C/linearGradient%3E %3ClinearGradient id='pnxHandle' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='#f59e0b'/%3E%3Cstop offset='1' stop-color='#b45309'/%3E%3C/linearGradient%3E %3C/defs%3E %3Cpath d='M4 31 Q18 29.5 32 35 Q46 29.5 60 31 L60 54 Q46 52 32 57.5 Q18 52 4 54 Z' fill='#2563eb'/%3E %3Cpath d='M6 29 Q19 27.5 31 33.5 L31 54 Q19 49.5 6 51.5 Z' fill='#14b8a6'/%3E %3Cpath d='M58 29 Q45 27.5 33 33.5 L33 54 Q45 49.5 58 51.5 Z' fill='#a855f7'/%3E %3Cpath d='M8.5 26.5 Q20.5 25 31 31.5 L31 51.5 Q20.5 46.5 8.5 48.5 Z' fill='#fff' stroke='#1e293b' stroke-width='1.4' stroke-linejoin='round'/%3E %3Cpath d='M55.5 26.5 Q43.5 25 33 31.5 L33 51.5 Q43.5 46.5 55.5 48.5 Z' fill='#fff' stroke='#1e293b' stroke-width='1.4' stroke-linejoin='round'/%3E %3Cpath d='M12 31 Q18 30 24 32.5 M12 35 Q18 34 24.5 36.5 M12 39 Q18 38 25 40.5 M12 43 Q18 42 25.5 44.5' fill='none' stroke='#38bdf8' stroke-width='1.6' stroke-linecap='round'/%3E %3Cpath d='M52 31 Q46 30 40 32.5 M52 35 Q46 34 39.5 36.5 M52 39 Q46 38 39 40.5 M52 43 Q46 42 38.5 44.5' fill='none' stroke='#f472b6' stroke-width='1.6' stroke-linecap='round'/%3E %3Cpath d='M28.2 24.5 L35.8 24.5 L32 50 Z' fill='url(#pnxHandle)' stroke='#1e293b' stroke-width='1.1' stroke-linejoin='round'/%3E %3Cpath d='M24.5 20.5 L39.5 20.5 L37 25 L27 25 Z' fill='#fbbf24' stroke='#1e293b' stroke-width='1.1' stroke-linejoin='round'/%3E %3Cpath d='M32 2 C34 7 41 10 40.5 16 C40.2 19 37.5 20.6 32 20.6 C26.5 20.6 23.8 19 23.5 16 C23.2 11.5 27.5 10 28.5 5.5 C30.5 8 30.8 10.5 31.2 12.5 C32.8 9.5 33 6 32 2 Z' fill='url(#pnxFlame)'/%3E %3Cpath d='M32 9.5 C33.5 12.5 36.6 14.5 35.9 17.5 C35.5 19.3 34 20.4 32 20.4 C30 20.4 28.5 19.4 28.2 17.6 C27.9 15.6 29.6 14.4 30.2 12.4 C31.2 13.8 31.4 12 32 9.5 Z' fill='#ffe066'/%3E %3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' role='img' aria-label='PubNEX logo: a lit torch rising from an open book'%3E %3Cdefs%3E %3ClinearGradient id='pnxFlame' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4f5e'/%3E%3Cstop offset='1' stop-color='%23ff9f1c'/%3E%3C/linearGradient%3E %3ClinearGradient id='pnxHandle' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f59e0b'/%3E%3Cstop offset='1' stop-color='%23b45309'/%3E%3C/linearGradient%3E %3C/defs%3E %3Cpath d='M4 31 Q18 29.5 32 35 Q46 29.5 60 31 L60 54 Q46 52 32 57.5 Q18 52 4 54 Z' fill='%232563eb'/%3E %3Cpath d='M6 29 Q19 27.5 31 33.5 L31 54 Q19 49.5 6 51.5 Z' fill='%2314b8a6'/%3E %3Cpath d='M58 29 Q45 27.5 33 33.5 L33 54 Q45 49.5 58 51.5 Z' fill='%23a855f7'/%3E %3Cpath d='M8.5 26.5 Q20.5 25 31 31.5 L31 51.5 Q20.5 46.5 8.5 48.5 Z' fill='%23fff' stroke='%231e293b' stroke-width='1.4' stroke-linejoin='round'/%3E %3Cpath d='M55.5 26.5 Q43.5 25 33 31.5 L33 51.5 Q43.5 46.5 55.5 48.5 Z' fill='%23fff' stroke='%231e293b' stroke-width='1.4' stroke-linejoin='round'/%3E %3Cpath d='M12 31 Q18 30 24 32.5 M12 35 Q18 34 24.5 36.5 M12 39 Q18 38 25 40.5 M12 43 Q18 42 25.5 44.5' fill='none' stroke='%2338bdf8' stroke-width='1.6' stroke-linecap='round'/%3E %3Cpath d='M52 31 Q46 30 40 32.5 M52 35 Q46 34 39.5 36.5 M52 39 Q46 38 39 40.5 M52 43 Q46 42 38.5 44.5' fill='none' stroke='%23f472b6' stroke-width='1.6' stroke-linecap='round'/%3E %3Cpath d='M28.2 24.5 L35.8 24.5 L32 50 Z' fill='url(%23pnxHandle)' stroke='%231e293b' stroke-width='1.1' stroke-linejoin='round'/%3E %3Cpath d='M24.5 20.5 L39.5 20.5 L37 25 L27 25 Z' fill='%23fbbf24' stroke='%231e293b' stroke-width='1.1' stroke-linejoin='round'/%3E %3Cpath d='M32 2 C34 7 41 10 40.5 16 C40.2 19 37.5 20.6 32 20.6 C26.5 20.6 23.8 19 23.5 16 C23.2 11.5 27.5 10 28.5 5.5 C30.5 8 30.8 10.5 31.2 12.5 C32.8 9.5 33 6 32 2 Z' fill='url(%23pnxFlame)'/%3E %3Cpath d='M32 9.5 C33.5 12.5 36.6 14.5 35.9 17.5 C35.5 19.3 34 20.4 32 20.4 C30 20.4 28.5 19.4 28.2 17.6 C27.9 15.6 29.6 14.4 30.2 12.4 C31.2 13.8 31.4 12 32 9.5 Z' fill='%23ffe066'/%3E %3C/svg%3E">
 <meta name="claude:search" content="PubNEX: a reading-list tool that fetches recent bioRxiv and medRxiv preprints and peer-reviewed journal articles (PubMed via Europe PMC) and filters them by keyword topics such as bacterial cell wall biology and antibiotic resistance. Shows matching titles, authors and highlighted abstracts, with starring, read marks and CSV export. Similar to a journal table-of-contents alert or a preprint feed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -71,12 +78,18 @@ header h1{font:700 clamp(28px,5vw,44px)/1.05 "Source Serif 4",Georgia,serif;marg
   <div class="hbtns">
    <button class="ibtn" id="sideBtn" aria-controls="controls" aria-label="Show settings" title="Show settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.67 4.45 L10.24 1.75 L13.76 1.75 L14.33 4.45 L15.69 5.01 L18.00 3.51 L20.49 6.00 L18.99 8.31 L19.55 9.67 L22.25 10.24 L22.25 13.76 L19.55 14.33 L18.99 15.69 L20.49 18.00 L18.00 20.49 L15.69 18.99 L14.33 19.55 L13.76 22.25 L10.24 22.25 L9.67 19.55 L8.31 18.99 L6.00 20.49 L3.51 18.00 L5.01 15.69 L4.45 14.33 L1.75 13.76 L1.75 10.24 L4.45 9.67 L5.01 8.31 L3.51 6.00 L6.00 3.51 L8.31 5.01 Z M12 8.6 A3.4 3.4 0 1 0 12 15.4 A3.4 3.4 0 1 0 12 8.6 Z"/></svg></button>
    <button class="ibtn" id="themeBtn" aria-label="Theme" title="Theme"></button>
+   <button class="ibtn" id="installBtn" hidden aria-label="Install PubNEX as an app" title="Install PubNEX as an app"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button>
   </div>
  </div></div>
 </header>
+<div class="ios" id="iosTip" hidden role="dialog" aria-label="Install on iPhone or iPad">
+ <p><b>Add PubNEX to your Home Screen</b><br>In Safari, tap the Share button (a square with an arrow), then choose <b>Add to Home Screen</b>.</p>
+ <button class="btn small" id="iosClose">OK</button>
+</div>
+<style>.ios{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(420px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 40px rgba(20,10,40,.25);display:flex;gap:12px;align-items:flex-end}.ios p{margin:0;font-size:15px}</style>
 
 <style>
-main{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 64px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}
+main{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px,env(safe-area-inset-right)) 64px max(5vw,16px,env(safe-area-inset-left));display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}
 aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
 .ahead{display:flex;justify-content:space-between;align-items:center;margin:-6px 0 8px}
 .ahead strong{font-size:17px}
@@ -111,11 +124,20 @@ details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;di
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px}
 .bar i{display:block;height:100%;width:0;background:var(--saf);transition:width .3s}
 #status{font-size:14px;color:var(--mute);margin-top:6px;min-height:21px}
+.afoot{position:sticky;bottom:-18px;background:var(--panel);margin:16px -18px -18px;padding:12px 18px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.lbl{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.topic .lbl{margin-top:8px}.topic textarea.ex{min-height:54px}
 </style>
 <main id="main">
 <div class="scrim" id="scrim" hidden></div>
 <aside id="controls" aria-label="Settings">
  <div class="ahead"><strong>Settings</strong><button class="ibtn" id="closeSide" aria-label="Close settings" title="Close settings"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <h2>Saved search</h2>
+ <select id="profSel" aria-label="Saved search"></select>
+ <div class="row" style="margin-top:8px"><input type="text" id="profName" aria-label="Name of this saved search" style="flex:1;width:auto;min-height:40px">
+  <button class="btn small" id="profNew" title="Make a copy of this search that you can change">Copy as new</button><button class="btn small" id="profDel">Delete</button></div>
+ <p class="help">Each saved search keeps its own keywords and settings. Changes save automatically.</p>
+
  <h2>Time window</h2>
  <select id="range" aria-label="Time window">
   <option value="1">Last 2 days</option>
@@ -132,7 +154,14 @@ details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;di
  <label class="ck"><input type="checkbox" id="srvBio" checked> bioRxiv preprints</label>
  <label class="ck"><input type="checkbox" id="srvMed"> medRxiv preprints (infectious diseases)</label>
  <label class="ck"><input type="checkbox" id="srvJour" checked> Journal articles (PubMed, via Europe PMC)</label>
- <label class="ck" style="padding-left:26px"><input type="checkbox" id="revs" checked> Include review articles</label>
+ <h2>Leave out these journal article types</h2>
+ <div class="cats">
+  <label class="ck"><input type="checkbox" data-ptype="review"> Reviews</label>
+  <label class="ck"><input type="checkbox" data-ptype="editorial"> Editorials and comments</label>
+  <label class="ck"><input type="checkbox" data-ptype="erratum"> Corrections and retractions</label>
+  <label class="ck"><input type="checkbox" data-ptype="letter"> Letters and news</label>
+  <label class="ck"><input type="checkbox" data-ptype="case"> Case reports</label>
+ </div>
 
  <h2>bioRxiv subject areas</h2>
  <label class="ck"><input type="checkbox" id="allCats"> All subject areas (slower)</label>
@@ -143,6 +172,20 @@ details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;di
  <div class="row"><button class="btn small" id="addTopic">+ Add topic</button><button class="btn small" id="resetTopics">Reset to defaults</button></div>
  <p class="help">One keyword per line (or comma-separated). End a word with * to match endings (resist* finds resistant, resistance). Short capitals like AMR or PBP match case-exactly. Advanced: /regex/.</p>
 
+ <h2>Matching strictness</h2>
+ <select id="strict" aria-label="Matching strictness">
+  <option value="1">Relaxed</option><option value="2">Balanced (recommended)</option><option value="3">Strict</option>
+ </select>
+ <p class="help" id="strictHelp"></p>
+
+ <h2>Watch list</h2>
+ <p class="help" style="margin-top:0">Papers by these authors, or mentioning these organisms or words, are always shown, marked ★ and listed first.</p>
+ <label class="lbl" for="wAuth">Authors (one per line, e.g. “Smith J” or “Jane Smith”)</label>
+ <textarea id="wAuth" style="min-height:70px"></textarea>
+ <label class="lbl" for="wWords">Organisms or words (e.g. Myxococcus, Vibrio cholerae)</label>
+ <textarea id="wWords" style="min-height:70px"></textarea>
+ <label class="ck"><input type="checkbox" id="watchFirst" checked> Show watch-list papers first</label>
+
  <details style="margin-top:14px">
   <summary>Precision filters</summary>
   <label class="ck"><input type="checkbox" id="needCtx" checked> Paper must mention a bacterium</label>
@@ -151,9 +194,9 @@ details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;di
   <textarea id="excl" aria-label="Exclude words" style="min-height:70px"></textarea>
  </details>
 
- <div style="margin-top:16px"><button class="btn main" id="go">Fetch papers</button></div>
+ <div class="afoot"><button class="btn main" id="go">Fetch papers</button>
  <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
- <div id="status" role="status"></div>
+ <div id="status" role="status"></div></div>
 </aside>
 
 <style>
@@ -184,6 +227,12 @@ article h3{font:600 19px/1.3 "Source Serif 4",Georgia,serif;margin:6px 0 4px}
 article h3 a{color:var(--ink);text-decoration:none}article h3 a:hover{text-decoration:underline}
 .auth{font-size:14px;margin:0 0 6px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.prow{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.prow select{width:auto;min-height:40px;font-size:15px;font-weight:600;color:var(--ink);max-width:100%}
+.badge.watch{background:#fbbf24;border-color:#fbbf24;color:#1d1729}
+article.watched{border-left:4px solid #fbbf24;padding-left:14px;margin-left:-18px}
+@media(max-width:600px){article.watched{margin-left:-10px;padding-left:8px}}
+.chip.w .dot{background:#fbbf24}
 .tag{font-size:12px;border-radius:999px;padding:2px 9px;color:#fff;background:var(--c);white-space:nowrap}
 .kw{font-size:12px;border-radius:999px;padding:1px 8px;border:1px solid var(--c);color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
@@ -195,6 +244,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 .more{display:block;margin:18px auto}
 </style>
 <section id="results" aria-live="polite">
+ <div class="prow" id="prow" hidden><label for="profQuick">Saved search</label><select id="profQuick"></select></div>
  <h2 class="sum" id="sum">Getting the latest papers…</h2>
  <p class="sub"><span id="subline">This takes a few seconds the first time.</span></p>
  <button class="ibtn" id="jump" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M9.67 4.45 L10.24 1.75 L13.76 1.75 L14.33 4.45 L15.69 5.01 L18.00 3.51 L20.49 6.00 L18.99 8.31 L19.55 9.67 L22.25 10.24 L22.25 13.76 L19.55 14.33 L18.99 15.69 L20.49 18.00 L18.00 20.49 L15.69 18.99 L14.33 19.55 L13.76 22.25 L10.24 22.25 L9.67 19.55 L8.31 18.99 L6.00 20.49 L3.51 18.00 L5.01 15.69 L4.45 14.33 L1.75 13.76 L1.75 10.24 L4.45 9.67 L5.01 8.31 L3.51 6.00 L6.00 3.51 L8.31 5.01 Z M12 8.6 A3.4 3.4 0 1 0 12 15.4 A3.4 3.4 0 1 0 12 8.6 Z"/></svg></button>
@@ -223,8 +273,8 @@ const API = 'https://api.biorxiv.org/details/';
 const CATS = ['microbiology','biochemistry','molecular biology','biophysics','cell biology','pharmacology and toxicology','genetics','genomics','synthetic biology','systems biology','bioinformatics','evolutionary biology','immunology','bioengineering','ecology','plant biology'];
 const DEF_CATS = CATS.slice(0,10);
 const DEF_TOPICS = [
- {name:'Cell wall', color:'#5b2a86', on:true, kws:'peptidoglycan\nmurein\ncell wall\ncell envelope\nmuropeptide*\nsacculus\nsacculi\nlipid II\npenicillin-binding protein*\nPBP\ntranspeptidase*\ncarboxypeptidase*\nendopeptidase*\nlytic transglycosylase*\namidase*\nautolysin*\nteichoic acid*\nlipoteichoic acid*\nD-amino acid*\nMreB\nRodA\nFtsW\nSEDS\nelongasome\ndivisome\nRod complex\nMurJ\nlysozyme\nLysM\nspore cortex\nL-form*\nmycolic acid*\narabinogalactan'},
- {name:'Antibiotic resistance', color:'#c2255c', on:true, kws:'antibiotic resist*\nantimicrobial resist*\nAMR\nantibiotic toleran*\nantibiotic persist*\npersister*\nheteroresist*\nmultidrug resist*\ndrug-resistant\nMDR\nXDR\nbeta-lactamase*\ncarbapenemase*\nESBL\nMRSA\nVRE\nvancomycin resist*\ncolistin resist*\ncarbapenem resist*\n/\\b\\w+(?:mycin|micin|cillin|cycline|floxacin|penem|sporin|lactam|azole|polymyxin)[\\s-]+(?:resistan|toleran)\\w*/\nmcr-1\nNDM\nKPC\nOXA-48\nmecA\nefflux pump*\nresistome\nresistance gene*\nARG'}
+ {name:'Cell wall', color:'#5b2a86', on:true, excl:'', kws:'peptidoglycan\nmurein\ncell wall\ncell envelope\nmuropeptide*\nsacculus\nsacculi\nlipid II\npenicillin-binding protein*\nPBP\ntranspeptidase*\ncarboxypeptidase*\nendopeptidase*\nlytic transglycosylase*\namidase*\nautolysin*\nteichoic acid*\nlipoteichoic acid*\nD-amino acid*\nMreB\nRodA\nFtsW\nSEDS\nelongasome\ndivisome\nRod complex\nMurJ\nlysozyme\nLysM\nspore cortex\nL-form*\nmycolic acid*\narabinogalactan'},
+ {name:'Antibiotic resistance', color:'#c2255c', on:true, excl:'plant extract*\nessential oil*\nherbal\nhoney\ndairy\nmeat product*', kws:'antibiotic resist*\nantimicrobial resist*\nAMR\nantibiotic toleran*\nantibiotic persist*\npersister*\nheteroresist*\nmultidrug resist*\ndrug-resistant\nMDR\nXDR\nbeta-lactamase*\ncarbapenemase*\nESBL\nMRSA\nVRE\nvancomycin resist*\ncolistin resist*\ncarbapenem resist*\n/\\b\\w+(?:mycin|micin|cillin|cycline|floxacin|penem|sporin|lactam|azole|polymyxin)[\\s-]+(?:resistan|toleran)\\w*/\nmcr-1\nNDM\nKPC\nOXA-48\nmecA\nefflux pump*\nresistome\nresistance gene*\nARG'}
 ];
 const DEF_CTX = 'bacteri*\nmicrob*\nprokaryot*\nGram-negative\nGram-positive\npathogen*\nEscherichia\nE. coli\nBacillus\nStaphylococc*\nStreptococc*\nEnterococc*\nMycobacteri*\nPseudomonas\nKlebsiella\nAcinetobacter\nSalmonella\nVibrio\nCaulobacter\nMyxococcus\nListeria\nClostridi*\nStreptomyces\nHelicobacter\nNeisseria\nCorynebacteri*\nAgrobacterium\nBradyrhizobium';
 const DEF_EXCL = 'plant cell wall\nfungal cell wall\npectin\nlignin';
@@ -235,32 +285,61 @@ const store = {
  get(k, d){ try{ const v = localStorage.getItem('pr.'+k); return v ? JSON.parse(v) : d; }catch{ return d; } },
  set(k, v){ try{ localStorage.setItem('pr.'+k, JSON.stringify(v)); }catch{} }
 };
-let topics = store.get('topics', structuredClone(DEF_TOPICS));
 let starred = store.get('starred', {});      // doi -> record
 let readSet = new Set(store.get('read', []));
 const seenBefore = new Set(store.get('seen', []));
-const S = store.get('settings', {});
-
-$('range').value = S.range || '6';
-$('srvBio').checked = S.bio ?? true; $('srvMed').checked = S.med ?? false; $('srvJour').checked = S.jour ?? true; $('revs').checked = S.revs ?? true;
-$('allCats').checked = S.allCats ?? false;
-$('needCtx').checked = S.needCtx ?? true;
-$('ctx').value = S.ctx ?? DEF_CTX; $('excl').value = S.excl ?? DEF_EXCL;
-$('sort').value = S.sort || 'date'; $('kind').value = S.kind || 'all';
-const chosenCats = new Set(S.cats || DEF_CATS);
-$('cats').innerHTML = CATS.map((c,i) => `<label class="ck"><input type="checkbox" data-cat="${esc(c)}" ${chosenCats.has(c)?'checked':''}> ${esc(c[0].toUpperCase()+c.slice(1))}</label>`).join('');
-
+const DEF_PTYPES = {review:false, editorial:true, erratum:true, letter:true, case:true};   // true = leave out
+const PT_RULES = [['review',/review|meta-analysis/,'Review'],['editorial',/editorial|comment/,'Editorial or comment'],
+ ['erratum',/erratum|correction|retract/,'Correction or retraction'],['letter',/letter|news/,'Letter or news'],['case',/case report/,'Case report']];
 function localISO(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
-const today = new Date();
-$('to').value = S.to || localISO(today);
-$('from').value = S.from || localISO(new Date(today.getFullYear(), today.getMonth(), today.getDate()-6));
-$('customDates').hidden = $('range').value !== 'custom';
+
+/* saved searches ("profiles"): each keeps its own settings and topics */
+let profiles = store.get('profiles', null);
+if (!Array.isArray(profiles) || !profiles.length)
+ profiles = [{id:'p' + Date.now(), name:'Cell wall + AMR', settings:store.get('settings', {}), topics:store.get('topics', structuredClone(DEF_TOPICS))}];
+let activeId = store.get('profile', profiles[0].id);
+if (!profiles.some(p => p.id === activeId)) activeId = profiles[0].id;
+const prof = () => profiles.find(p => p.id === activeId);
+let topics = [], S = {};
+
+function applySettings(){
+ const P = prof(); S = P.settings || {};
+ topics = P.topics = P.topics || structuredClone(DEF_TOPICS);
+ topics.forEach(t => { if (t.excl === undefined) t.excl = (DEF_TOPICS.find(d => d.name === t.name) || {}).excl || ''; });
+ $('range').value = S.range || '6';
+ $('srvBio').checked = S.bio ?? true; $('srvMed').checked = S.med ?? false; $('srvJour').checked = S.jour ?? true;
+ const pt = Object.assign({}, DEF_PTYPES, S.revs === false ? {review:true} : {}, S.ptypes || {});
+ document.querySelectorAll('[data-ptype]').forEach(x => x.checked = !!pt[x.dataset.ptype]);
+ $('allCats').checked = S.allCats ?? false;
+ $('needCtx').checked = S.needCtx ?? true;
+ $('ctx').value = S.ctx ?? DEF_CTX; $('excl').value = S.excl ?? DEF_EXCL;
+ $('sort').value = S.sort || 'date'; $('kind').value = S.kind || 'all';
+ $('strict').value = S.strict || '2';
+ $('wAuth').value = S.wAuth || ''; $('wWords').value = S.wWords || ''; $('watchFirst').checked = S.watchFirst ?? true;
+ const chosenCats = new Set(S.cats || DEF_CATS);
+ $('cats').innerHTML = CATS.map(c => `<label class="ck"><input type="checkbox" data-cat="${esc(c)}" ${chosenCats.has(c)?'checked':''}> ${esc(c[0].toUpperCase()+c.slice(1))}</label>`).join('');
+ const today = new Date();
+ $('to').value = S.to || localISO(today);
+ $('from').value = S.from || localISO(new Date(today.getFullYear(), today.getMonth(), today.getDate()-6));
+ $('customDates').hidden = $('range').value !== 'custom';
+ drawTopics(); drawProfiles(); strictHelp();
+}
 
 function saveSettings(){
- store.set('settings', {range:$('range').value, from:$('from').value, to:$('to').value, bio:$('srvBio').checked, med:$('srvMed').checked, jour:$('srvJour').checked, revs:$('revs').checked, kind:$('kind').value,
+ const P = prof();
+ P.settings = {range:$('range').value, from:$('from').value, to:$('to').value, bio:$('srvBio').checked, med:$('srvMed').checked, jour:$('srvJour').checked,
+  ptypes:Object.fromEntries([...document.querySelectorAll('[data-ptype]')].map(x => [x.dataset.ptype, x.checked])), kind:$('kind').value,
   allCats:$('allCats').checked, needCtx:$('needCtx').checked, ctx:$('ctx').value, excl:$('excl').value, sort:$('sort').value,
-  cats:[...document.querySelectorAll('[data-cat]')].filter(x=>x.checked).map(x=>x.dataset.cat)});
- store.set('topics', topics);
+  strict:$('strict').value, wAuth:$('wAuth').value, wWords:$('wWords').value, watchFirst:$('watchFirst').checked,
+  cats:[...document.querySelectorAll('[data-cat]')].filter(x=>x.checked).map(x=>x.dataset.cat)};
+ P.topics = topics;
+ store.set('profiles', profiles); store.set('profile', activeId);
+}
+function strictHelp(){
+ $('strictHelp').textContent = {
+  '1':'A paper counts for a topic if any one of its keywords appears anywhere in the title or abstract.',
+  '2':'A paper counts for a topic if a keyword is in the title, or at least 2 different keywords are in the abstract. Removes most passing mentions.',
+  '3':'A paper counts for a topic if a keyword is in the title, or at least 3 different keywords are in the abstract. Shortest list.'}[$('strict').value];
 }
 
 /* ---------- topic editor ---------- */
@@ -269,21 +348,23 @@ function drawTopics(){
   <div class="row"><label class="ck" title="Use this topic"><input type="checkbox" data-ton="${i}" ${t.on?'checked':''}></label>
   <input type="text" data-tname="${i}" value="${esc(t.name)}" aria-label="Topic name">
   <button class="btn small" data-tdel="${i}" aria-label="Remove topic">Remove</button></div>
-  <textarea data-tkw="${i}" aria-label="Keywords for ${esc(t.name)}">${esc(t.kws)}</textarea></div>`).join('');
+  <textarea data-tkw="${i}" aria-label="Keywords for ${esc(t.name)}">${esc(t.kws)}</textarea>
+  <label class="lbl" for="tex${i}">Don't count this topic if the paper mentions:</label>
+  <textarea class="ex" id="tex${i}" data-tex="${i}" placeholder="e.g. food, plant extract*">${esc(t.excl || '')}</textarea></div>`).join('');
 }
-drawTopics();
 $('topics').addEventListener('input', e => {
  const t = e.target, d = t.dataset;
  if (d.ton) topics[d.ton].on = t.checked;
  if (d.tname) topics[d.tname].name = t.value;
  if (d.tkw) topics[d.tkw].kws = t.value;
+ if (d.tex) topics[d.tex].excl = t.value;
  saveSettings(); rescore();
 });
 $('topics').addEventListener('click', e => {
  const i = e.target.dataset.tdel; if (i === undefined) return;
  topics.splice(+i,1); drawTopics(); saveSettings(); rescore();
 });
-$('addTopic').onclick = () => { topics.push({name:'New topic', color:PALETTE[topics.length % PALETTE.length], on:true, kws:''}); drawTopics(); saveSettings(); };
+$('addTopic').onclick = () => { topics.push({name:'New topic', color:PALETTE[topics.length % PALETTE.length], on:true, kws:'', excl:''}); drawTopics(); saveSettings(); };
 $('resetTopics').onclick = () => { topics = structuredClone(DEF_TOPICS); drawTopics(); saveSettings(); rescore(); };
 
 /* ---------- keyword matching ---------- */
@@ -306,26 +387,43 @@ let all = [];          // every fetched preprint (deduplicated by DOI)
 let matched = [];      // preprints matching at least one topic
 let excludedN = 0, lastRange = '';
 
-function score(p, compiled, ctx, excl){
+const norm = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/[\s-]+/).filter(Boolean);
+const authorEntries = () => $('wAuth').value.split(/[\n;]+/).map(x => x.trim()).filter(Boolean).map(x => ({label:x, t:norm(x)})).filter(x => x.t.length);
+// "Cava F", "Felipe Cava" or "Cava" all match "Cava, F." and "Cava F"
+function authorMatch(et, authors){
+ return authors.some(at => et.every(e => at.some(a => a === e || (e.length === 1 && a[0] === e) || (a.length <= 2 && e[0] === a[0])))
+                        && et.some(e => e.length > 1 && at.includes(e)));
+}
+function score(p, compiled, ctx, excl, W, N){
  const text = p.title + ' ' + p.abstract;
- if (excl.some(x => hits(x.re, text))) return 'excluded';
- if (ctx && !ctx.some(x => hits(x.re, text))) return null;
+ const watch = [];
+ if (W.auth.length) { const at = p.authors.split(';').map(norm); W.auth.forEach(w => { if (authorMatch(w.t, at)) watch.push(w.label); }); }
+ W.words.forEach(x => { if (hits(x.re, text)) watch.push(x.k); });
+ const exclHit = excl.some(x => hits(x.re, text));
+ if (exclHit && !watch.length) return 'excluded';
+ if (ctx && !watch.length && !ctx.some(x => hits(x.re, text))) return null;
  let total = 0; const tps = [], kws = [];
  compiled.forEach(t => {
-  let s = 0; const found = [];
-  t.list.forEach(x => { const a = hits(x.re, p.title)*3 + hits(x.re, p.abstract); if (a) { s += a; found.push(x.k); } });
-  if (s) { total += s; tps.push(t.i); kws.push(...found.map(k => ({k, i:t.i}))); }
+  if (t.ex.some(x => hits(x.re, text))) return;                  // this topic's own "don't count" words
+  let s = 0, inTitle = false; const found = [];
+  t.list.forEach(x => { const ti = hits(x.re, p.title), ab = hits(x.re, p.abstract); if (ti || ab) { s += ti*3 + ab; found.push(x.k); if (ti) inTitle = true; } });
+  if (found.length && (inTitle || found.length >= N)) { total += s; tps.push(t.i); kws.push(...found.map(k => ({k, i:t.i}))); }
  });
- return total ? {score:total, tps, kws} : null;
+ if (!total && !watch.length) return null;
+ return {score:total, tps, kws, watch};
 }
 function rescore(){
- const compiled = topics.map((t,i) => ({i, on:t.on, list:compile(t.kws)})).filter(t => t.on && t.list.length);
+ const compiled = topics.map((t,i) => ({i, on:t.on, list:compile(t.kws), ex:compile(t.excl || '')})).filter(t => t.on && t.list.length);
  const ctx = $('needCtx').checked ? compile($('ctx').value) : null;
  const excl = compile($('excl').value);
+ const W = {auth:authorEntries(), words:compile($('wWords').value)};
+ const N = +$('strict').value || 2;
+ const skip = PT_RULES.filter(([k]) => document.querySelector(`[data-ptype="${k}"]`)?.checked);
  excludedN = 0; matched = [];
  for (const p of all) {
-  p.score = 0; p.tps = []; p.kws = [];
-  const r = score(p, compiled, ctx && ctx.length ? ctx : null, excl);
+  p.score = 0; p.tps = []; p.kws = []; p.watch = [];
+  if (p.server === 'journal' && skip.some(([, re]) => re.test(p.ptypes || ''))) { excludedN++; continue; }
+  const r = score(p, compiled, ctx && ctx.length ? ctx : null, excl, W, N);
   if (r === 'excluded') { excludedN++; continue; }
   if (r) matched.push(Object.assign(p, r));
  }
@@ -360,12 +458,12 @@ let byDoi = new Map(), ctrl = null;
 
 /* ---------- journal articles (Europe PMC) ---------- */
 const EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search';
-const clean = s => { const t = document.createElement('textarea'); t.innerHTML = String(s ?? ''); const d = document.createElement('div'); d.innerHTML = t.value.replace(/<\/(h\d|p)>/gi, ' '); return d.textContent.replace(/\s+/g, ' ').trim(); };
+const clean = s => { const t = new DOMParser().parseFromString('<!doctype html><body>' + String(s ?? '').replace(/<\/(h\d|p)>/gi, ' '), 'text/html'); const once = t.body.textContent; return new DOMParser().parseFromString('<!doctype html><body>' + once.replace(/<\/(h\d|p)>/gi, ' '), 'text/html').body.textContent.replace(/\s+/g, ' ').trim(); };
 function epmcQuery(from, to){
  // Turn every keyword of the switched-on topics into a broad Europe PMC search term;
  // the app then re-checks each result with the exact keyword rules.
- const terms = new Set();
- topics.filter(t => t.on).forEach(t => splitKws(t.kws).forEach(k => {
+ const terms = new Set(), wterms = new Set(), auths = new Set();
+ const add = (set, k) => {
   if (/^\/.+\/$/.test(k)) return;                       // regex keywords only filter locally
   const wild = k.endsWith('*'); const words = k.replace(/\*$/, '').split(/\s+/).filter(Boolean);
   const q = w => /^[A-Za-z0-9]+$/.test(w) ? w : '"' + w.replace(/"/g, '') + '"';
@@ -373,11 +471,22 @@ function epmcQuery(from, to){
   if (words.length === 1) term = wild && /^[A-Za-z0-9]+$/.test(words[0]) ? words[0] + '*' : q(words[0]);
   else if (!wild) term = '"' + words.join(' ').replace(/"/g, '') + '"';
   else term = '(' + words.slice(0, -1).map(q).join(' AND ') + ' AND ' + (/^[A-Za-z0-9]+$/.test(words.at(-1)) ? words.at(-1) + '*' : q(words.at(-1))) + ')';
-  terms.add(term);
-  if (/beta/i.test(term)) terms.add(term.replace(/beta/gi, 'β'));
- }));
- if (!terms.size) return '';
- return `TITLE_ABS:(${[...terms].join(' OR ')}) AND FIRST_PDATE:[${from} TO ${to}] AND SRC:MED` + ($('revs').checked ? '' : ' NOT PUB_TYPE:"review"');
+  set.add(term);
+  if (/beta/i.test(term)) set.add(term.replace(/beta/gi, 'β'));
+ };
+ topics.filter(t => t.on).forEach(t => splitKws(t.kws).forEach(k => add(terms, k)));
+ splitKws($('wWords').value).forEach(k => add(wterms, k));
+ // authors as PubMed writes them: "Surname Initials"
+ $('wAuth').value.split(/[\n;]+/).map(x => x.replace(/[",.]/g, ' ').trim()).filter(Boolean).forEach(x => {
+  const w = x.split(/\s+/);
+  auths.add(w.length === 1 || w.at(-1).length <= 2 ? w.join(' ') : w.at(-1) + ' ' + w[0][0]);
+ });
+ const parts = [];
+ if (terms.size) parts.push(`TITLE_ABS:(${[...terms].join(' OR ')})`);
+ if (wterms.size) parts.push(`TITLE_ABS:(${[...wterms].join(' OR ')})`);
+ auths.forEach(a => parts.push(`AUTH:"${a}"`));
+ if (!parts.length) return '';
+ return `(${parts.join(' OR ')}) AND FIRST_PDATE:[${from} TO ${to}] AND SRC:MED`;
 }
 function addJournal(list){
  for (const r of list) {
@@ -388,11 +497,12 @@ function addJournal(list){
    authors: al.length ? al.map(a => a.fullName || a.collectiveName || '').filter(Boolean).join('; ') : (r.authorString || '').replace(/\.$/, '').split(', ').join('; '),
    corr:'', aff: clean(al[0]?.authorAffiliationDetailsList?.authorAffiliation?.[0]?.affiliation || r.affiliation || ''),
    date:r.firstPublicationDate || r.electronicPublicationDate || '', version:'1', category: r.journalInfo?.journal?.title || r.journalTitle || 'Journal',
-   type: types.some(x => /review/i.test(x)) ? 'Review' : 'Journal article', oa: r.isOpenAccess === 'Y', abstract:clean(r.abstractText)});
+   ptypes: types.join(' | ').toLowerCase(), type: (PT_RULES.find(([, re]) => re.test(types.join(' | ').toLowerCase())) || [,, 'Journal article'])[2], oa: r.isOpenAccess === 'Y', abstract:clean(r.abstractText)});
  }
  all = [...byDoi.values()];
 }
 
+let pendingRun = false;
 async function run(){
  if (ctrl) { ctrl.abort(); return; }
  saveSettings();
@@ -449,6 +559,7 @@ async function run(){
   }
  } finally {
   const stopped = signal.aborted; ctrl = null; $('go').textContent = 'Fetch papers';
+  if (pendingRun) { pendingRun = false; setTimeout(run); return; }
   rescore();
   $('barFill').style.width = '100%';
   $('status').textContent = (stopped ? 'Stopped early. ' : 'Done. ') + `Checked ${byDoi.size} papers` +
@@ -479,27 +590,33 @@ function visible(){
  let list = $('onlyStar').checked ? Object.values(starred) : matched;
  if ($('onlyStar').checked) list = list.map(p => matched.find(m => m.doi === p.doi) || p);
  return list.filter(p =>
-  (topicFilter < 0 || (p.tps || []).includes(topicFilter)) &&
+  (topicFilter === -1 || (topicFilter === -2 ? (p.watch || []).length > 0 : (p.tps || []).includes(topicFilter))) &&
   ($('kind').value === 'all' || ($('kind').value === 'jour') === (p.server === 'journal')) &&
   (!$('onlyNew').checked || p.version == 1) &&
   (!$('hideRead').checked || !readSet.has(p.doi)) &&
   (!q || (p.title + ' ' + p.authors + ' ' + p.abstract + ' ' + (p.inst || p.aff || '') + ' ' + p.category).toLowerCase().includes(q))
- ).sort($('sort').value === 'score' ? (a,b) => (b.score||0)-(a.score||0) || b.date.localeCompare(a.date)
-                                     : (a,b) => b.date.localeCompare(a.date) || (b.score||0)-(a.score||0));
+ ).sort((a,b) => {
+  if ($('watchFirst').checked) { const w = !!(b.watch||[]).length - !!(a.watch||[]).length; if (w) return w; }
+  return $('sort').value === 'score' ? (b.score||0)-(a.score||0) || b.date.localeCompare(a.date)
+                                     : b.date.localeCompare(a.date) || (b.score||0)-(a.score||0);
+ });
 }
 function render(){
  const counts = topics.map((t,i) => matched.filter(p => p.tps.includes(i)).length);
- $('topicChips').innerHTML = `<button class="chip" data-tf="-1" aria-pressed="${topicFilter<0}">All topics · ${matched.length}</button>` +
+ const wn = matched.filter(p => (p.watch || []).length).length;
+ $('topicChips').innerHTML = `<button class="chip" data-tf="-1" aria-pressed="${topicFilter===-1}">All · ${matched.length}</button>` +
+  (wn || topicFilter === -2 ? `<button class="chip w" data-tf="-2" aria-pressed="${topicFilter===-2}"><span class="dot"></span>★ Watch list · ${wn}</button>` : '') +
   topics.map((t,i) => t.on ? `<button class="chip" data-tf="${i}" aria-pressed="${topicFilter===i}" style="--c:${esc(t.color)}"><span class="dot"></span>${esc(t.name)} · ${counts[i]}</button>` : '').join('');
  const list = visible();
  $('sum').textContent = all.length ? `${matched.length} matching paper${matched.length===1?'':'s'}` : (ctrl ? 'Getting the latest papers…' : 'No papers loaded yet');
- $('subline').textContent = all.length ? `Out of ${all.length} papers checked, ${lastRange}${excludedN ? ` · ${excludedN} excluded by filters` : ''}. Showing ${Math.min(list.length, shown)} of ${list.length}.` : 'Choose your settings and press “Fetch papers”.';
+ $('subline').textContent = all.length ? `Out of ${all.length} papers checked, ${lastRange}${excludedN ? ` · ${excludedN} left out by filters` : ''}. Showing ${Math.min(list.length, shown)} of ${list.length}.` : 'Choose your settings and press “Fetch papers”.';
  if (!list.length) { $('list').innerHTML = `<div class="empty">${all.length ? 'Nothing matches these filters. Try a longer time window, more subject areas, or more keywords.' : ''}</div>`; return; }
  $('list').innerHTML = list.slice(0, shown).map(p => {
-  const res = (p.kws || []).map(x => kwRegex(x.k)).filter(Boolean);
+  const res = [...(p.kws || []).map(x => x.k), ...(p.watch || [])].map(kwRegex).filter(Boolean);
   const isNew = p.kws && !seenBefore.has(p.doi);
-  return `<article class="${readSet.has(p.doi) ? 'read' : ''}" data-doi="${esc(p.doi)}">
-   <div class="meta">${isNew ? '<span class="badge new">New since last visit</span>' : ''}<span>${esc(fmtDate(p.date))}</span>
+  const wl = p.watch || [];
+  return `<article class="${readSet.has(p.doi) ? 'read' : ''} ${wl.length ? 'watched' : ''}" data-doi="${esc(p.doi)}">
+   <div class="meta">${wl.length ? `<span class="badge watch">★ ${esc(wl.slice(0,3).join(', '))}</span>` : ''}${isNew ? '<span class="badge new">New since last visit</span>' : ''}<span>${esc(fmtDate(p.date))}</span>
     <span>${p.server === 'journal' ? '<i>' + esc(p.category) + '</i>' : (p.server === 'medrxiv' ? 'medRxiv' : 'bioRxiv') + ' · ' + esc(p.category)}</span>
     ${p.server === 'journal' ? `<span class="badge jour">${esc(p.type)}</span>${p.oa ? '<span class="badge">Open access</span>' : ''}`
       : `<span class="badge">Preprint · ${p.version == 1 ? 'first version' : 'revised, v' + esc(p.version)}</span>`}</div>
@@ -519,7 +636,7 @@ $('list').addEventListener('click', async e => {
  const doi = art.dataset.doi; const p = matched.find(x => x.doi === doi) || starred[doi];
  if (e.target.closest('[data-open]')) { readSet.add(doi); store.set('read', [...readSet].slice(-6000)); art.classList.add('read'); return; }
  if (e.target.closest('[data-star]')) {
-  if (starred[doi]) delete starred[doi]; else { const {tps, kws, score, ...rest} = p; starred[doi] = rest; }
+  if (starred[doi]) delete starred[doi]; else { const {tps, kws, score, watch, ...rest} = p; starred[doi] = rest; }
   store.set('starred', starred); render();
  }
  if (e.target.closest('[data-read]')) { readSet.has(doi) ? readSet.delete(doi) : readSet.add(doi); store.set('read', [...readSet].slice(-6000)); render(); }
@@ -531,18 +648,21 @@ $('list').addEventListener('click', async e => {
 });
 $('topicChips').addEventListener('click', e => { const b = e.target.closest('[data-tf]'); if (!b) return; topicFilter = +b.dataset.tf; shown = 60; render(); });
 ['q','onlyNew','onlyStar','hideRead','sort','kind'].forEach(id => $(id).addEventListener('input', () => { shown = 60; saveSettings(); render(); }));
-['needCtx','ctx','excl'].forEach(id => $(id).addEventListener('input', () => { saveSettings(); rescore(); }));
+['needCtx','ctx','excl','wAuth','wWords','watchFirst'].forEach(id => $(id).addEventListener('input', () => { saveSettings(); rescore(); }));
+$('strict').addEventListener('input', () => { strictHelp(); saveSettings(); rescore(); });
+document.querySelectorAll('[data-ptype]').forEach(x => x.addEventListener('input', () => { saveSettings(); rescore(); }));
 $('range').addEventListener('input', () => { $('customDates').hidden = $('range').value !== 'custom'; saveSettings(); });
 $('allCats').addEventListener('input', saveSettings);
-['srvBio','srvMed','srvJour','revs'].forEach(id => $(id).addEventListener('input', saveSettings));
+['srvBio','srvMed','srvJour'].forEach(id => $(id).addEventListener('input', saveSettings));
+['from','to'].forEach(id => $(id).addEventListener('input', saveSettings));
 $('cats').addEventListener('input', saveSettings);
 
 /* ---------- export ---------- */
 $('csv').onclick = () => {
- const cols = ['date','source','journal_or_category','type','version','title','authors','corresponding','institution_or_affiliation','doi','pmid','url','topics','keywords','abstract'];
+ const cols = ['date','source','journal_or_category','type','version','title','authors','corresponding','institution_or_affiliation','doi','pmid','url','topics','keywords','watch_list','abstract'];
  const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
  const rows = visible().map(p => [p.date, p.server, p.category, p.server === 'journal' ? p.type : 'Preprint', p.version, p.title, p.authors, p.corr, p.inst || p.aff, p.doi, p.pmid, link(p),
-  (p.tps||[]).map(i => topics[i]?.name).join('; '), [...new Set((p.kws||[]).map(x => x.k))].join('; '), p.abstract].map(q).join(','));
+  (p.tps||[]).map(i => topics[i]?.name).join('; '), [...new Set((p.kws||[]).map(x => x.k))].join('; '), (p.watch||[]).join('; '), p.abstract].map(q).join(','));
  const blob = new Blob(['\ufeff' + [cols.join(','), ...rows].join('\r\n')], {type:'text/csv'});
  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `papers_${localISO(new Date())}.csv`; a.click();
  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -594,6 +714,59 @@ matchMedia('(max-width:1024px)').addEventListener('change', applySide);
 $('go').addEventListener('click', () => { if (narrow() && side) setSide(false); });
 applyTheme(); applySide();
 
+/* ---------- saved searches ---------- */
+function drawProfiles(){
+ const opts = profiles.map(p => `<option value="${esc(p.id)}" ${p.id === activeId ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+ $('profSel').innerHTML = opts; $('profQuick').innerHTML = opts;
+ $('profName').value = prof().name;
+ $('profDel').disabled = profiles.length < 2;
+ $('prow').hidden = profiles.length < 2;
+}
+function switchProfile(id){
+ activeId = id; store.set('profile', id); topicFilter = -1; shown = 60;
+ applySettings(); all = []; matched = []; render();
+ if (ctrl) { pendingRun = true; ctrl.abort(); } else run();
+}
+$('profSel').addEventListener('input', e => switchProfile(e.target.value));
+$('profQuick').addEventListener('input', e => switchProfile(e.target.value));
+$('profName').addEventListener('input', () => {
+ prof().name = $('profName').value.trim() || 'Untitled search';
+ [...document.querySelectorAll(`#profSel option, #profQuick option`)].filter(o => o.value === activeId).forEach(o => o.textContent = prof().name);
+ saveSettings();
+});
+$('profNew').onclick = () => {
+ saveSettings();
+ const copy = structuredClone(prof()); copy.id = 'p' + Date.now(); copy.name = prof().name + ' (copy)';
+ profiles.push(copy); activeId = copy.id; store.set('profiles', profiles); store.set('profile', activeId);
+ applySettings(); $('profName').focus(); $('profName').select();
+};
+let delArmed = null;
+$('profDel').onclick = () => {
+ if (profiles.length < 2) return;
+ if (!delArmed) { $('profDel').textContent = 'Tap again to delete'; delArmed = setTimeout(() => { delArmed = null; $('profDel').textContent = 'Delete'; }, 3000); return; }
+ clearTimeout(delArmed); delArmed = null; $('profDel').textContent = 'Delete';
+ profiles = profiles.filter(p => p.id !== activeId); store.set('profiles', profiles);
+ switchProfile(profiles[0].id);
+};
+
+/* ---------- install as an app (works when PubNEX is opened from a website such as GitHub Pages) ---------- */
+if (/^https?:$/.test(location.protocol)) {
+ const m = document.createElement('link'); m.rel = 'manifest'; m.href = 'manifest.webmanifest'; document.head.appendChild(m);
+ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+ const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+ let deferred = null;
+ addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('installBtn').hidden = false; });
+ addEventListener('appinstalled', () => { $('installBtn').hidden = true; });
+ const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+ if (iOS && !standalone) $('installBtn').hidden = false;
+ $('installBtn').onclick = async () => {
+  if (deferred) { deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('installBtn').hidden = true; }
+  else $('iosTip').hidden = false;
+ };
+ $('iosClose').onclick = () => { $('iosTip').hidden = true; };
+}
+
+applySettings();
 render();
 run();   // fetch automatically when the app opens
 }
