@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Radar</title>
+<meta name="claude:search" content="A reading-list tool that fetches recent bioRxiv and medRxiv preprints and peer-reviewed journal articles (PubMed via Europe PMC) and filters them by keyword topics such as bacterial cell wall biology and antibiotic resistance. Shows matching titles, authors and highlighted abstracts, with starring, read marks and CSV export. Similar to a journal table-of-contents alert or a preprint feed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm lab tool, like a journal's table of contents.
+   IDEA: a Gram stain — crystal violet marks the cell wall, safranin marks resistance.
+   PICTURE: a peptidoglycan mesh (glycan strands + peptide cross-links) in the header.
+   COLOUR and TYPE: white page, deep violet header band, violet + safranin topic colours; Source Serif titles, IBM Plex Sans text.
+   LAYOUT: settings column on the left, result list on the right; stacks on narrow screens. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#13101a);--panel:light-dark(#f6f4f9,#1c1826);--ink:light-dark(#1d1729,#ece8f3);
+ --mute:light-dark(#625b70,#a59fb2);--line:light-dark(#e3dfea,#2f2a3b);--band:#2b1747;
+ --violet:light-dark(#5b2a86,#b48ae0);--saf:light-dark(#c2255c,#f0729d);--mark:light-dark(#fff1a8,#5c4b00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--violet)}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;background:var(--band);color:#f4eefc;overflow:hidden}
+header .in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px)}
+header h1{font:700 clamp(32px,5vw,46px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+header p{margin:0;max-width:60ch;color:#d9cdea}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<header>
+ <svg aria-hidden="true">
+  <defs>
+   <pattern id="pg" width="72" height="56" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="14" x2="72" y2="14" stroke="#7d5aa8" stroke-width="2"/>
+    <circle cx="12" cy="14" r="6" fill="#6a43a0"/>
+    <rect x="42" y="8" width="12" height="12" rx="3" fill="#c2255c" opacity=".8"/>
+    <line x1="48" y1="20" x2="48" y2="50" stroke="#a98bd0" stroke-width="2" stroke-dasharray="3 3"/>
+    <line x1="0" y1="42" x2="72" y2="42" stroke="#7d5aa8" stroke-width="2"/>
+    <circle cx="48" cy="42" r="6" fill="#6a43a0"/>
+    <rect x="6" y="36" width="12" height="12" rx="3" fill="#c2255c" opacity=".8"/>
+   </pattern>
+   <linearGradient id="fade" x1="0" x2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+   <mask id="m"><rect width="100%" height="100%" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#pg)" mask="url(#m)"/>
+ </svg>
+ <div class="in">
+  <h1>Paper Radar</h1>
+  <p>New preprints and journal articles on bacterial cell walls and antibiotic resistance. Edit the keyword lists to follow any topic.</p>
+ </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 64px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{order:2}}
+.jump{display:none;font-size:14px}@media(max-width:860px){.jump{display:inline}}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+@media(min-width:861px){aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+aside h2{font-size:15px;font-weight:600;margin:18px 0 8px}aside h2:first-child{margin-top:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input[type=date],input[type=search],textarea,input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;min-height:44px;width:100%}
+textarea{min-height:110px;font-size:14px;line-height:1.4;resize:vertical}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:30px;cursor:pointer}
+label.ck input{width:18px;height:18px;flex:none;accent-color:var(--violet)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.btn{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;cursor:pointer;font-weight:500}
+.btn.main{background:var(--violet);border-color:var(--violet);color:#fff;width:100%;font-size:17px}
+.btn.small{min-height:36px;padding:4px 10px;font-size:14px}
+.topic{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:10px;margin-bottom:10px;background:var(--bg)}
+.topic .row{justify-content:space-between;margin-bottom:6px}
+.topic input[type=text]{min-height:36px;padding:4px 8px;font-weight:600;width:auto;flex:1}
+.help{font-size:13px;color:var(--mute);margin:6px 0 0}
+details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--saf);transition:width .3s}
+#status{font-size:14px;color:var(--mute);margin-top:6px;min-height:21px}
+</style>
+<main>
+<aside id="controls">
+ <h2>Time window</h2>
+ <select id="range" aria-label="Time window">
+  <option value="1">Last 2 days</option>
+  <option value="6" selected>Last 7 days</option>
+  <option value="13">Last 14 days</option>
+  <option value="29">Last 30 days</option>
+  <option value="custom">Custom dates…</option>
+ </select>
+ <div class="row" id="customDates" hidden style="margin-top:8px">
+  <input type="date" id="from" aria-label="From date"><input type="date" id="to" aria-label="To date">
+ </div>
+
+ <h2>Sources</h2>
+ <label class="ck"><input type="checkbox" id="srvBio" checked> bioRxiv preprints</label>
+ <label class="ck"><input type="checkbox" id="srvMed"> medRxiv preprints (infectious diseases)</label>
+ <label class="ck"><input type="checkbox" id="srvJour" checked> Journal articles (PubMed, via Europe PMC)</label>
+ <label class="ck" style="padding-left:26px"><input type="checkbox" id="revs" checked> Include review articles</label>
+
+ <h2>bioRxiv subject areas</h2>
+ <label class="ck"><input type="checkbox" id="allCats"> All subject areas (slower)</label>
+ <div class="cats" id="cats"></div>
+
+ <h2>Topics</h2>
+ <div id="topics"></div>
+ <div class="row"><button class="btn small" id="addTopic">+ Add topic</button><button class="btn small" id="resetTopics">Reset to defaults</button></div>
+ <p class="help">One keyword per line (or comma-separated). End a word with * to match endings (resist* finds resistant, resistance). Short capitals like AMR or PBP match case-exactly. Advanced: /regex/.</p>
+
+ <details style="margin-top:14px">
+  <summary>Precision filters</summary>
+  <label class="ck"><input type="checkbox" id="needCtx" checked> Paper must mention a bacterium</label>
+  <textarea id="ctx" aria-label="Bacterial context words"></textarea>
+  <p class="help">Exclude papers containing any of these:</p>
+  <textarea id="excl" aria-label="Exclude words" style="min-height:70px"></textarea>
+ </details>
+
+ <div style="margin-top:16px"><button class="btn main" id="go">Fetch papers</button></div>
+ <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+ <div id="status" role="status"></div>
+</aside>
+
+<style>
+#results h2.sum{font:600 clamp(22px,3vw,28px)/1.15 "Source Serif 4",Georgia,serif;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-block:1px solid var(--line);margin-bottom:6px}
+.tools input[type=search]{flex:1 1 220px;width:auto}
+.tools select{width:auto}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;background:var(--bg);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.toggles{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 10px}
+article{padding:18px 0;border-bottom:1px solid var(--line)}
+article.read{opacity:.6}
+.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.badge{font-size:12px;font-weight:600;border-radius:4px;padding:1px 6px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.badge.jour{background:var(--violet);border-color:var(--violet);color:#fff}
+.badge.new{background:var(--saf);border-color:var(--saf);color:#fff}
+article h3{font:600 19px/1.3 "Source Serif 4",Georgia,serif;margin:6px 0 4px}
+article h3 a{color:var(--ink);text-decoration:none}article h3 a:hover{text-decoration:underline}
+.auth{font-size:14px;margin:0 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.tag{font-size:12px;border-radius:999px;padding:2px 9px;color:#fff;background:var(--c);white-space:nowrap}
+.kw{font-size:12px;border-radius:999px;padding:1px 8px;border:1px solid var(--c);color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.abs{font-size:15px;margin:8px 0 0;max-width:75ch}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.acts .btn{min-height:36px;padding:4px 10px;font-size:13px}
+.btn[aria-pressed=true]{background:var(--violet);color:#fff;border-color:var(--violet)}
+.empty{padding:40px 0;color:var(--mute);text-align:center}
+.more{display:block;margin:18px auto}
+</style>
+<section id="results" aria-live="polite">
+ <h2 class="sum" id="sum">Getting the latest papers…</h2>
+ <p class="sub"><span id="subline">This takes a few seconds the first time.</span> <a class="jump" href="#controls">Settings ↓</a></p>
+ <div class="tools">
+  <input type="search" id="q" placeholder="Search within results (title, author, abstract)" aria-label="Search within results">
+  <select id="kind" aria-label="Type"><option value="all">Preprints + articles</option><option value="pre">Preprints only</option><option value="jour">Journal articles only</option></select>
+  <select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="score">Best match first</option></select>
+  <button class="btn small" id="csv">Download CSV</button>
+  <button class="btn small" id="copyAll">Copy list</button>
+ </div>
+ <div class="row" id="topicChips" style="margin:8px 0"></div>
+ <div class="toggles">
+  <label class="ck"><input type="checkbox" id="onlyNew"> First versions only (hide revisions)</label>
+  <label class="ck"><input type="checkbox" id="onlyStar"> Starred only</label>
+  <label class="ck"><input type="checkbox" id="hideRead"> Hide read</label>
+ </div>
+ <div id="list"></div>
+</section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API = 'https://api.biorxiv.org/details/';
+const CATS = ['microbiology','biochemistry','molecular biology','biophysics','cell biology','pharmacology and toxicology','genetics','genomics','synthetic biology','systems biology','bioinformatics','evolutionary biology','immunology','bioengineering','ecology','plant biology'];
+const DEF_CATS = CATS.slice(0,10);
+const DEF_TOPICS = [
+ {name:'Cell wall', color:'#5b2a86', on:true, kws:'peptidoglycan\nmurein\ncell wall\ncell envelope\nmuropeptide*\nsacculus\nsacculi\nlipid II\npenicillin-binding protein*\nPBP\ntranspeptidase*\ncarboxypeptidase*\nendopeptidase*\nlytic transglycosylase*\namidase*\nautolysin*\nteichoic acid*\nlipoteichoic acid*\nD-amino acid*\nMreB\nRodA\nFtsW\nSEDS\nelongasome\ndivisome\nRod complex\nMurJ\nlysozyme\nLysM\nspore cortex\nL-form*\nmycolic acid*\narabinogalactan'},
+ {name:'Antibiotic resistance', color:'#c2255c', on:true, kws:'antibiotic resist*\nantimicrobial resist*\nAMR\nantibiotic toleran*\nantibiotic persist*\npersister*\nheteroresist*\nmultidrug resist*\ndrug-resistant\nMDR\nXDR\nbeta-lactamase*\ncarbapenemase*\nESBL\nMRSA\nVRE\nvancomycin resist*\ncolistin resist*\ncarbapenem resist*\n/\\b\\w+(?:mycin|micin|cillin|cycline|floxacin|penem|sporin|lactam|azole|polymyxin)[\\s-]+(?:resistan|toleran)\\w*/\nmcr-1\nNDM\nKPC\nOXA-48\nmecA\nefflux pump*\nresistome\nresistance gene*\nARG'}
+];
+const DEF_CTX = 'bacteri*\nmicrob*\nprokaryot*\nGram-negative\nGram-positive\npathogen*\nEscherichia\nE. coli\nBacillus\nStaphylococc*\nStreptococc*\nEnterococc*\nMycobacteri*\nPseudomonas\nKlebsiella\nAcinetobacter\nSalmonella\nVibrio\nCaulobacter\nMyxococcus\nListeria\nClostridi*\nStreptomyces\nHelicobacter\nNeisseria\nCorynebacteri*\nAgrobacterium\nBradyrhizobium';
+const DEF_EXCL = 'plant cell wall\nfungal cell wall\npectin\nlignin';
+const PALETTE = ['#1f7a6d','#b5651d','#2f5fb3','#7a5c00','#8a3fa0'];
+
+/* ---------- saved settings (this browser only) ---------- */
+const store = {
+ get(k, d){ try{ const v = localStorage.getItem('pr.'+k); return v ? JSON.parse(v) : d; }catch{ return d; } },
+ set(k, v){ try{ localStorage.setItem('pr.'+k, JSON.stringify(v)); }catch{} }
+};
+let topics = store.get('topics', structuredClone(DEF_TOPICS));
+let starred = store.get('starred', {});      // doi -> record
+let readSet = new Set(store.get('read', []));
+const seenBefore = new Set(store.get('seen', []));
+const S = store.get('settings', {});
+
+$('range').value = S.range || '6';
+$('srvBio').checked = S.bio ?? true; $('srvMed').checked = S.med ?? false; $('srvJour').checked = S.jour ?? true; $('revs').checked = S.revs ?? true;
+$('allCats').checked = S.allCats ?? false;
+$('needCtx').checked = S.needCtx ?? true;
+$('ctx').value = S.ctx ?? DEF_CTX; $('excl').value = S.excl ?? DEF_EXCL;
+$('sort').value = S.sort || 'date'; $('kind').value = S.kind || 'all';
+const chosenCats = new Set(S.cats || DEF_CATS);
+$('cats').innerHTML = CATS.map((c,i) => `<label class="ck"><input type="checkbox" data-cat="${esc(c)}" ${chosenCats.has(c)?'checked':''}> ${esc(c[0].toUpperCase()+c.slice(1))}</label>`).join('');
+
+function localISO(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+const today = new Date();
+$('to').value = S.to || localISO(today);
+$('from').value = S.from || localISO(new Date(today.getFullYear(), today.getMonth(), today.getDate()-6));
+$('customDates').hidden = $('range').value !== 'custom';
+
+function saveSettings(){
+ store.set('settings', {range:$('range').value, from:$('from').value, to:$('to').value, bio:$('srvBio').checked, med:$('srvMed').checked, jour:$('srvJour').checked, revs:$('revs').checked, kind:$('kind').value,
+  allCats:$('allCats').checked, needCtx:$('needCtx').checked, ctx:$('ctx').value, excl:$('excl').value, sort:$('sort').value,
+  cats:[...document.querySelectorAll('[data-cat]')].filter(x=>x.checked).map(x=>x.dataset.cat)});
+ store.set('topics', topics);
+}
+
+/* ---------- topic editor ---------- */
+function drawTopics(){
+ $('topics').innerHTML = topics.map((t,i) => `<div class="topic" style="--c:${esc(t.color)}">
+  <div class="row"><label class="ck" title="Use this topic"><input type="checkbox" data-ton="${i}" ${t.on?'checked':''}></label>
+  <input type="text" data-tname="${i}" value="${esc(t.name)}" aria-label="Topic name">
+  <button class="btn small" data-tdel="${i}" aria-label="Remove topic">Remove</button></div>
+  <textarea data-tkw="${i}" aria-label="Keywords for ${esc(t.name)}">${esc(t.kws)}</textarea></div>`).join('');
+}
+drawTopics();
+$('topics').addEventListener('input', e => {
+ const t = e.target, d = t.dataset;
+ if (d.ton) topics[d.ton].on = t.checked;
+ if (d.tname) topics[d.tname].name = t.value;
+ if (d.tkw) topics[d.tkw].kws = t.value;
+ saveSettings(); rescore();
+});
+$('topics').addEventListener('click', e => {
+ const i = e.target.dataset.tdel; if (i === undefined) return;
+ topics.splice(+i,1); drawTopics(); saveSettings(); rescore();
+});
+$('addTopic').onclick = () => { topics.push({name:'New topic', color:PALETTE[topics.length % PALETTE.length], on:true, kws:''}); drawTopics(); saveSettings(); };
+$('resetTopics').onclick = () => { topics = structuredClone(DEF_TOPICS); drawTopics(); saveSettings(); rescore(); };
+
+/* ---------- keyword matching ---------- */
+function kwRegex(raw){
+ let kw = raw.trim(); if (!kw) return null;
+ if (/^\/.+\/$/.test(kw)) { try { return new RegExp(kw.slice(1,-1), 'gi'); } catch { return null; } }
+ const wild = kw.endsWith('*'); if (wild) kw = kw.slice(0,-1);
+ const acr = /^[A-Z0-9-]{2,7}$/.test(kw) && /[A-Z]/.test(kw);
+ const body = kw.split(/[\s\-‐–]+/).filter(Boolean)
+  .map(w => w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/beta|β/gi,'(?:beta|β)').replace(/alpha|α/gi,'(?:alpha|α)'))
+  .join('[\\s\\-‐–]*');
+ const tail = wild ? '[\\w\\-]*' : acr ? '(?:[0-9][A-Za-z0-9]*)?s?' : '(?:s|es)?';
+ try { return new RegExp('(?<![A-Za-z0-9])' + body + tail + '(?![A-Za-z0-9])', acr ? 'g' : 'gi'); } catch { return null; }
+}
+const splitKws = s => s.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+const compile = s => splitKws(s).map(k => ({k, re:kwRegex(k)})).filter(x=>x.re);
+const hits = (re, text) => { re.lastIndex = 0; return (text.match(re) || []).length; };
+
+let all = [];          // every fetched preprint (deduplicated by DOI)
+let matched = [];      // preprints matching at least one topic
+let excludedN = 0, lastRange = '';
+
+function score(p, compiled, ctx, excl){
+ const text = p.title + ' ' + p.abstract;
+ if (excl.some(x => hits(x.re, text))) return 'excluded';
+ if (ctx && !ctx.some(x => hits(x.re, text))) return null;
+ let total = 0; const tps = [], kws = [];
+ compiled.forEach(t => {
+  let s = 0; const found = [];
+  t.list.forEach(x => { const a = hits(x.re, p.title)*3 + hits(x.re, p.abstract); if (a) { s += a; found.push(x.k); } });
+  if (s) { total += s; tps.push(t.i); kws.push(...found.map(k => ({k, i:t.i}))); }
+ });
+ return total ? {score:total, tps, kws} : null;
+}
+function rescore(){
+ const compiled = topics.map((t,i) => ({i, on:t.on, list:compile(t.kws)})).filter(t => t.on && t.list.length);
+ const ctx = $('needCtx').checked ? compile($('ctx').value) : null;
+ const excl = compile($('excl').value);
+ excludedN = 0; matched = [];
+ for (const p of all) {
+  p.score = 0; p.tps = []; p.kws = [];
+  const r = score(p, compiled, ctx && ctx.length ? ctx : null, excl);
+  if (r === 'excluded') { excludedN++; continue; }
+  if (r) matched.push(Object.assign(p, r));
+ }
+ render();
+}
+
+/* ---------- fetching from the bioRxiv API ---------- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function getJSON(url, signal){
+ for (let a = 0; ; a++) {
+  try { const r = await fetch(url, {signal}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  catch (e) { if (signal.aborted || a >= 2) throw e; await sleep(900*(a+1)); }
+ }
+}
+function dateRange(){
+ if ($('range').value === 'custom') return [$('from').value, $('to').value];
+ const t = new Date(); const f = new Date(t.getFullYear(), t.getMonth(), t.getDate() - (+$('range').value));
+ return [localISO(f), localISO(t)];
+}
+function addRecords(server, list){
+ for (const r of list) {
+  const key = r.doi;
+  const old = byDoi.get(key);
+  if (old && +old.version >= +r.version) continue;
+  const p = {server, doi:r.doi, title:(r.title||'').trim(), authors:r.authors||'', corr:r.author_corresponding||'',
+   inst:r.author_corresponding_institution||'', date:r.date, version:r.version, type:r.type||'', category:r.category||'', abstract:(r.abstract||'').trim()};
+  byDoi.set(key, p);
+ }
+ all = [...byDoi.values()];
+}
+let byDoi = new Map(), ctrl = null;
+
+/* ---------- journal articles (Europe PMC) ---------- */
+const EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search';
+const clean = s => { const t = document.createElement('textarea'); t.innerHTML = String(s ?? ''); const d = document.createElement('div'); d.innerHTML = t.value.replace(/<\/(h\d|p)>/gi, ' '); return d.textContent.replace(/\s+/g, ' ').trim(); };
+function epmcQuery(from, to){
+ // Turn every keyword of the switched-on topics into a broad Europe PMC search term;
+ // the app then re-checks each result with the exact keyword rules.
+ const terms = new Set();
+ topics.filter(t => t.on).forEach(t => splitKws(t.kws).forEach(k => {
+  if (/^\/.+\/$/.test(k)) return;                       // regex keywords only filter locally
+  const wild = k.endsWith('*'); const words = k.replace(/\*$/, '').split(/\s+/).filter(Boolean);
+  const q = w => /^[A-Za-z0-9]+$/.test(w) ? w : '"' + w.replace(/"/g, '') + '"';
+  let term;
+  if (words.length === 1) term = wild && /^[A-Za-z0-9]+$/.test(words[0]) ? words[0] + '*' : q(words[0]);
+  else if (!wild) term = '"' + words.join(' ').replace(/"/g, '') + '"';
+  else term = '(' + words.slice(0, -1).map(q).join(' AND ') + ' AND ' + (/^[A-Za-z0-9]+$/.test(words.at(-1)) ? words.at(-1) + '*' : q(words.at(-1))) + ')';
+  terms.add(term);
+  if (/beta/i.test(term)) terms.add(term.replace(/beta/gi, 'β'));
+ }));
+ if (!terms.size) return '';
+ return `TITLE_ABS:(${[...terms].join(' OR ')}) AND FIRST_PDATE:[${from} TO ${to}] AND SRC:MED` + ($('revs').checked ? '' : ' NOT PUB_TYPE:"review"');
+}
+function addJournal(list){
+ for (const r of list) {
+  const key = r.doi || 'pmid:' + r.pmid; if (byDoi.has(key)) continue;
+  const al = r.authorList?.author || [];
+  const types = r.pubTypeList?.pubType || [];
+  byDoi.set(key, {server:'journal', doi:r.doi || '', pmid:r.pmid || '', pmcid:r.pmcid || '', title:clean(r.title),
+   authors: al.length ? al.map(a => a.fullName || a.collectiveName || '').filter(Boolean).join('; ') : (r.authorString || '').replace(/\.$/, '').split(', ').join('; '),
+   corr:'', aff: clean(al[0]?.authorAffiliationDetailsList?.authorAffiliation?.[0]?.affiliation || r.affiliation || ''),
+   date:r.firstPublicationDate || r.electronicPublicationDate || '', version:'1', category: r.journalInfo?.journal?.title || r.journalTitle || 'Journal',
+   type: types.some(x => /review/i.test(x)) ? 'Review' : 'Journal article', oa: r.isOpenAccess === 'Y', abstract:clean(r.abstractText)});
+ }
+ all = [...byDoi.values()];
+}
+
+async function run(){
+ if (ctrl) { ctrl.abort(); return; }
+ saveSettings();
+ const [from, to] = dateRange();
+ if (!from || !to || from > to) { $('status').textContent = 'Please choose a valid date range.'; return; }
+ const streams = [];
+ if ($('srvBio').checked) {
+  if ($('allCats').checked) streams.push(['biorxiv', '']);
+  else document.querySelectorAll('[data-cat]').forEach(x => x.checked && streams.push(['biorxiv', x.dataset.cat]));
+ }
+ if ($('srvMed').checked) streams.push(['medrxiv', 'infectious diseases']);
+ const jq = $('srvJour').checked ? epmcQuery(from, to) : '';
+ if (!streams.length && !jq) { $('status').textContent = 'Pick at least one source (and a subject area for preprints, and keywords for journal articles).'; return; }
+
+ ctrl = new AbortController(); const signal = ctrl.signal;
+ $('go').textContent = 'Stop'; byDoi = new Map(); all = []; lastRange = `${from} to ${to}`;
+ let total = 0, got = 0, failed = 0; const queue = [];
+ const prog = () => { $('barFill').style.width = (total ? Math.min(100, got/total*100) : 5) + '%';
+  $('status').textContent = `Checked ${got} of ${total || '…'} papers${failed ? ` · ${failed} pages failed` : ''}`; };
+ const url = (srv, cat, cur) => `${API}${srv}/${from}/${to}/${cur}/json${cat ? '?category=' + encodeURIComponent(cat.replace(/ /g,'_')) : ''}`;
+ let lastDraw = 0;
+ const take = (srv, d) => { addRecords(srv, d.collection || []); got += (d.collection || []).length; prog();
+  if (Date.now() - lastDraw > 700) { lastDraw = Date.now(); rescore(); } };
+ async function pool(jobs, n){ let k = 0; await Promise.all(Array.from({length:n}, async () => { while (k < jobs.length && !signal.aborted) await jobs[k++](); })); }
+ prog();
+ try {
+  // 1) first page of each subject area tells us how many pages there are
+  await pool(streams.map(([srv, cat]) => async () => {
+   try {
+    const d = await getJSON(url(srv, cat, 0), signal); const m = (d.messages || [])[0] || {};
+    if (m.status !== 'ok') return;                                  // e.g. "no posts found"
+    if (cat && m.category === 'all') { failed++; return; }          // unknown subject name: skip rather than download everything
+    const t = +m.total || 0; total += t; take(srv, d);
+    for (let c = +m.count || 30; c < t; c += 30) queue.push([srv, cat, c]);
+   } catch (e) { if (!signal.aborted) failed++; }
+  }), 4);
+  // 2) remaining pages, 4 at a time
+  await pool(queue.map(([srv, cat, c]) => async () => {
+   try { take(srv, await getJSON(url(srv, cat, c), signal)); } catch (e) { if (!signal.aborted) failed++; }
+  }), 4);
+  // 3) journal articles from Europe PMC (covers PubMed), 100 per page
+  if (jq && !signal.aborted) {
+   let cursor = '*', first = true;
+   while (!signal.aborted) {
+    let d;
+    try { d = await getJSON(EPMC + '?format=json&resultType=core&pageSize=100&query=' + encodeURIComponent(jq) + '&cursorMark=' + encodeURIComponent(cursor), signal); }
+    catch (e) { if (!signal.aborted) failed++; break; }
+    const res = d.resultList?.result || [];
+    if (first) { total += +d.hitCount || 0; first = false; }
+    addJournal(res); got += res.length; prog(); rescore(); lastDraw = Date.now();
+    if (!res.length || !d.nextCursorMark || d.nextCursorMark === cursor) break;
+    cursor = d.nextCursorMark;
+   }
+  }
+ } finally {
+  const stopped = signal.aborted; ctrl = null; $('go').textContent = 'Fetch papers';
+  rescore();
+  $('barFill').style.width = '100%';
+  $('status').textContent = (stopped ? 'Stopped early. ' : 'Done. ') + `Checked ${byDoi.size} papers` +
+   (failed ? ` · ${failed} pages could not be loaded (check your internet connection and try again)` : '') + '.';
+  if (!stopped && !failed && got === 0 && total === 0 && !navigator.onLine) $('status').textContent = 'You seem to be offline.';
+  if (!stopped && got) { const s = new Set(store.get('seen', [])); matched.forEach(p => s.add(p.doi)); store.set('seen', [...s].slice(-6000)); }
+ }
+}
+$('go').onclick = run;
+
+/* ---------- results ---------- */
+let topicFilter = -1, shown = 60;
+function highlight(text, res){
+ const spans = [];
+ res.forEach(re => { re.lastIndex = 0; let m; while ((m = re.exec(text))) { if (!m[0]) { re.lastIndex++; continue; } spans.push([m.index, m.index + m[0].length]); } });
+ if (!spans.length) return esc(text);
+ spans.sort((a,b) => a[0]-b[0]); let out = '', pos = 0;
+ for (const [a,b] of spans) { if (a < pos) continue; out += esc(text.slice(pos,a)) + '<mark>' + esc(text.slice(a,b)) + '</mark>'; pos = b; }
+ return out + esc(text.slice(pos));
+}
+const shortAuthors = a => { const l = a.split(';').map(x=>x.trim()).filter(Boolean); return l.length > 4 ? l.slice(0,3).join(', ') + ` … ${l[l.length-1]} (${l.length} authors)` : l.join(', '); };
+const fmtDate = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y, m-1, dd).toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}); };
+const link = p => p.doi ? `https://doi.org/${p.doi}` : `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`;
+const cite = p => `${p.authors.split(';')[0].trim()}${p.authors.includes(';') ? ' et al.' : ''} (${p.date.slice(0,4)}). ${p.title}. ${p.server === 'journal' ? p.category : p.server === 'medrxiv' ? 'medRxiv (preprint)' : 'bioRxiv (preprint)'}. ${link(p)}`;
+
+function visible(){
+ const q = $('q').value.trim().toLowerCase();
+ let list = $('onlyStar').checked ? Object.values(starred) : matched;
+ if ($('onlyStar').checked) list = list.map(p => matched.find(m => m.doi === p.doi) || p);
+ return list.filter(p =>
+  (topicFilter < 0 || (p.tps || []).includes(topicFilter)) &&
+  ($('kind').value === 'all' || ($('kind').value === 'jour') === (p.server === 'journal')) &&
+  (!$('onlyNew').checked || p.version == 1) &&
+  (!$('hideRead').checked || !readSet.has(p.doi)) &&
+  (!q || (p.title + ' ' + p.authors + ' ' + p.abstract + ' ' + (p.inst || p.aff || '') + ' ' + p.category).toLowerCase().includes(q))
+ ).sort($('sort').value === 'score' ? (a,b) => (b.score||0)-(a.score||0) || b.date.localeCompare(a.date)
+                                     : (a,b) => b.date.localeCompare(a.date) || (b.score||0)-(a.score||0));
+}
+function render(){
+ const counts = topics.map((t,i) => matched.filter(p => p.tps.includes(i)).length);
+ $('topicChips').innerHTML = `<button class="chip" data-tf="-1" aria-pressed="${topicFilter<0}">All topics · ${matched.length}</button>` +
+  topics.map((t,i) => t.on ? `<button class="chip" data-tf="${i}" aria-pressed="${topicFilter===i}" style="--c:${esc(t.color)}"><span class="dot"></span>${esc(t.name)} · ${counts[i]}</button>` : '').join('');
+ const list = visible();
+ $('sum').textContent = all.length ? `${matched.length} matching paper${matched.length===1?'':'s'}` : (ctrl ? 'Getting the latest papers…' : 'No papers loaded yet');
+ $('subline').textContent = all.length ? `Out of ${all.length} papers checked, ${lastRange}${excludedN ? ` · ${excludedN} excluded by filters` : ''}. Showing ${Math.min(list.length, shown)} of ${list.length}.` : 'Choose your settings and press “Fetch papers”.';
+ if (!list.length) { $('list').innerHTML = `<div class="empty">${all.length ? 'Nothing matches these filters. Try a longer time window, more subject areas, or more keywords.' : ''}</div>`; return; }
+ $('list').innerHTML = list.slice(0, shown).map(p => {
+  const res = (p.kws || []).map(x => kwRegex(x.k)).filter(Boolean);
+  const isNew = p.kws && !seenBefore.has(p.doi);
+  return `<article class="${readSet.has(p.doi) ? 'read' : ''}" data-doi="${esc(p.doi)}">
+   <div class="meta">${isNew ? '<span class="badge new">New since last visit</span>' : ''}<span>${esc(fmtDate(p.date))}</span>
+    <span>${p.server === 'journal' ? '<i>' + esc(p.category) + '</i>' : (p.server === 'medrxiv' ? 'medRxiv' : 'bioRxiv') + ' · ' + esc(p.category)}</span>
+    ${p.server === 'journal' ? `<span class="badge jour">${esc(p.type)}</span>${p.oa ? '<span class="badge">Open access</span>' : ''}`
+      : `<span class="badge">Preprint · ${p.version == 1 ? 'first version' : 'revised, v' + esc(p.version)}</span>`}</div>
+   <h3><a href="${esc(link(p))}" target="_blank" rel="noopener" data-open>${highlight(p.title, res)}</a></h3>
+   <p class="auth">${esc(shortAuthors(p.authors))}${p.corr ? `<br><span style="color:var(--mute)">Corresponding: ${esc(p.corr)}${p.inst ? ', ' + esc(p.inst) : ''}</span>` : p.aff ? `<br><span style="color:var(--mute)">First author: ${esc(p.aff.length > 160 ? p.aff.slice(0,160) + '…' : p.aff)}</span>` : ''}</p>
+   <div class="tags">${(p.tps || []).map(i => topics[i] ? `<span class="tag" style="--c:${esc(topics[i].color)}">${esc(topics[i].name)}</span>` : '').join('')}
+    ${(p.kws || []).slice(0,8).map(x => `<span class="kw" style="--c:${esc(topics[x.i]?.color || '#888')}">${esc(x.k.startsWith('/') ? 'drug-specific resistance' : x.k)}</span>`).join('')}</div>
+   <details><summary style="font-size:14px;font-weight:500">Abstract</summary><p class="abs">${highlight(p.abstract, res)}</p></details>
+   <div class="acts"><button class="btn" data-star aria-pressed="${!!starred[p.doi]}">${starred[p.doi] ? '★ Starred' : '☆ Star'}</button>
+    <button class="btn" data-read>${readSet.has(p.doi) ? 'Mark unread' : 'Mark read'}</button>
+    <button class="btn" data-cite>Copy citation</button>${p.pmid ? `<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://pubmed.ncbi.nlm.nih.gov/${esc(p.pmid)}/" target="_blank" rel="noopener">PubMed</a>` : ''}</div></article>`;
+ }).join('') + (list.length > shown ? `<button class="btn more" id="more">Show ${Math.min(60, list.length - shown)} more</button>` : '');
+}
+$('list').addEventListener('click', async e => {
+ if (e.target.id === 'more') { shown += 60; render(); return; }
+ const art = e.target.closest('article'); if (!art) return;
+ const doi = art.dataset.doi; const p = matched.find(x => x.doi === doi) || starred[doi];
+ if (e.target.closest('[data-open]')) { readSet.add(doi); store.set('read', [...readSet].slice(-6000)); art.classList.add('read'); return; }
+ if (e.target.closest('[data-star]')) {
+  if (starred[doi]) delete starred[doi]; else { const {tps, kws, score, ...rest} = p; starred[doi] = rest; }
+  store.set('starred', starred); render();
+ }
+ if (e.target.closest('[data-read]')) { readSet.has(doi) ? readSet.delete(doi) : readSet.add(doi); store.set('read', [...readSet].slice(-6000)); render(); }
+ if (e.target.closest('[data-cite]')) {
+  const b = e.target.closest('[data-cite]');
+  try { await navigator.clipboard.writeText(cite(p)); b.textContent = 'Copied'; } catch { b.textContent = 'Copy failed'; }
+  setTimeout(() => b.textContent = 'Copy citation', 1500);
+ }
+});
+$('topicChips').addEventListener('click', e => { const b = e.target.closest('[data-tf]'); if (!b) return; topicFilter = +b.dataset.tf; shown = 60; render(); });
+['q','onlyNew','onlyStar','hideRead','sort','kind'].forEach(id => $(id).addEventListener('input', () => { shown = 60; saveSettings(); render(); }));
+['needCtx','ctx','excl'].forEach(id => $(id).addEventListener('input', () => { saveSettings(); rescore(); }));
+$('range').addEventListener('input', () => { $('customDates').hidden = $('range').value !== 'custom'; saveSettings(); });
+$('allCats').addEventListener('input', saveSettings);
+['srvBio','srvMed','srvJour','revs'].forEach(id => $(id).addEventListener('input', saveSettings));
+$('cats').addEventListener('input', saveSettings);
+
+/* ---------- export ---------- */
+$('csv').onclick = () => {
+ const cols = ['date','source','journal_or_category','type','version','title','authors','corresponding','institution_or_affiliation','doi','pmid','url','topics','keywords','abstract'];
+ const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+ const rows = visible().map(p => [p.date, p.server, p.category, p.server === 'journal' ? p.type : 'Preprint', p.version, p.title, p.authors, p.corr, p.inst || p.aff, p.doi, p.pmid, link(p),
+  (p.tps||[]).map(i => topics[i]?.name).join('; '), [...new Set((p.kws||[]).map(x => x.k))].join('; '), p.abstract].map(q).join(','));
+ const blob = new Blob(['\ufeff' + [cols.join(','), ...rows].join('\r\n')], {type:'text/csv'});
+ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `papers_${localISO(new Date())}.csv`; a.click();
+ setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$('copyAll').onclick = async () => {
+ const txt = visible().map(p => `• ${p.title}\n  ${shortAuthors(p.authors)} (${p.date})\n  ${link(p)}`).join('\n\n');
+ try { await navigator.clipboard.writeText(txt); $('copyAll').textContent = 'Copied'; } catch { $('copyAll').textContent = 'Copy failed'; }
+ setTimeout(() => $('copyAll').textContent = 'Copy list', 1500);
+};
+
+render();
+run();   // fetch automatically when the app opens
+}
+</script>
+</body>
+</html>
