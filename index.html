@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper Radar</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' role='img' aria-label='Paper Radar logo: an open book under a desk lamp'%3E %3Crect width='64' height='64' rx='14' fill='#f7f1ff'/%3E %3Cpath d='M19 17 L31 27 L42 44 L5 44 Z' fill='#ffd84d' opacity='.55'/%3E %3Cpath d='M37 13 L47 31 L52 51' fill='none' stroke='#5b2a86' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E %3Ccircle cx='47' cy='31' r='2.6' fill='#5b2a86'/%3E %3Ccircle cx='37' cy='13' r='2.6' fill='#5b2a86'/%3E %3Crect x='43' y='50' width='17' height='6' rx='3' fill='#5b2a86'/%3E %3Cpath d='M32 8 L40 15 L31 27 L19 17 Z' fill='#c2255c'/%3E %3Ccircle cx='25' cy='22.5' r='2.4' fill='#fff3b0'/%3E %3Cpath d='M4 45 L23 47.5 L42 45 L42 56 L23 58 L4 56 Z' fill='#5b2a86'/%3E %3Cpath d='M6 43 Q15 40 23 44 L23 55 Q15 51.5 6 54 Z' fill='#ffffff' stroke='#5b2a86' stroke-width='1.4' stroke-linejoin='round'/%3E %3Cpath d='M23 44 Q31 40 40 43 L40 54 Q31 51.5 23 55 Z' fill='#ffffff' stroke='#5b2a86' stroke-width='1.4' stroke-linejoin='round'/%3E %3Cpath d='M9 46.5 Q14.5 45 20 47.5 M9 49.5 Q14.5 48 20 50.5 M26 47.5 Q31.5 45 37 46.5 M26 50.5 Q31.5 48 37 49.5' fill='none' stroke='#b9a6d3' stroke-width='1.1' stroke-linecap='round'/%3E %3C/svg%3E">
 <meta name="claude:search" content="A reading-list tool that fetches recent bioRxiv and medRxiv preprints and peer-reviewed journal articles (PubMed via Europe PMC) and filters them by keyword topics such as bacterial cell wall biology and antibiotic resistance. Shows matching titles, authors and highlighted abstracts, with starring, read marks and CSV export. Similar to a journal table-of-contents alert or a preprint feed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -33,9 +34,11 @@ a{color:var(--violet)}
 <style>
 header{position:relative;background:var(--band);color:#f4eefc;overflow:hidden}
 header .in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,44px) max(5vw,16px)}
-header h1{font:700 clamp(32px,5vw,46px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px}
+header h1{font:700 clamp(32px,5vw,46px)/1.05 "Source Serif 4",Georgia,serif;margin:0}
+header .in>p{margin-top:10px}
 header p{margin:0;max-width:60ch;color:#d9cdea}
 header svg{position:absolute;inset:0;width:100%;height:100%}
+.brand{display:flex;align-items:center;gap:14px}.brand svg.logo{position:static;width:clamp(44px,6vw,60px);height:auto;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
 .hbtn{min-height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(20,8,36,.55);color:#fff;padding:6px 14px;cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap}
@@ -59,7 +62,7 @@ header svg{position:absolute;inset:0;width:100%;height:100%}
   <rect width="100%" height="100%" fill="url(#pg)" mask="url(#m)"/>
  </svg>
  <div class="in">
-  <div class="top"><h1>Paper Radar</h1>
+  <div class="top"><div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Paper Radar logo: an open book under a desk lamp"> <rect width="64" height="64" rx="14" fill="#f7f1ff"/> <path d="M19 17 L31 27 L42 44 L5 44 Z" fill="#ffd84d" opacity=".55"/> <path d="M37 13 L47 31 L52 51" fill="none" stroke="#5b2a86" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/> <circle cx="47" cy="31" r="2.6" fill="#5b2a86"/> <circle cx="37" cy="13" r="2.6" fill="#5b2a86"/> <rect x="43" y="50" width="17" height="6" rx="3" fill="#5b2a86"/> <path d="M32 8 L40 15 L31 27 L19 17 Z" fill="#c2255c"/> <circle cx="25" cy="22.5" r="2.4" fill="#fff3b0"/> <path d="M4 45 L23 47.5 L42 45 L42 56 L23 58 L4 56 Z" fill="#5b2a86"/> <path d="M6 43 Q15 40 23 44 L23 55 Q15 51.5 6 54 Z" fill="#ffffff" stroke="#5b2a86" stroke-width="1.4" stroke-linejoin="round"/> <path d="M23 44 Q31 40 40 43 L40 54 Q31 51.5 23 55 Z" fill="#ffffff" stroke="#5b2a86" stroke-width="1.4" stroke-linejoin="round"/> <path d="M9 46.5 Q14.5 45 20 47.5 M9 49.5 Q14.5 48 20 50.5 M26 47.5 Q31.5 45 37 46.5 M26 50.5 Q31.5 48 37 49.5" fill="none" stroke="#b9a6d3" stroke-width="1.1" stroke-linecap="round"/> </svg><h1>Paper Radar</h1></div>
    <div class="hbtns"><button class="hbtn" id="sideBtn" aria-controls="controls">Show settings</button><button class="hbtn" id="themeBtn" title="Switch between automatic, light and dark colours">Theme: Auto</button></div></div>
   <p>New preprints and journal articles on bacterial cell walls and antibiotic resistance. Edit the keyword lists to follow any topic.</p>
  </div>
