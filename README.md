@@ -1,22 +1,24 @@
 <p align="center">
-  <img src="logo.svg" width="96" alt="Paper Radar logo: an open book under a desk lamp">
+  <img src="logo.svg" width="96" alt="PubNEX logo: a lit torch rising from an open book">
 </p>
 
-<h1 align="center">Paper Radar</h1>
+<h1 align="center">PubNEX</h1>
+
+<p align="center"><i>Journal articles and preprints</i></p>
 
 <p align="center">
   Keep up with new <b>preprints</b> and <b>journal articles</b> on bacterial cell wall biology and antibiotic resistance, in one browser page.
 </p>
 
 <p align="center">
-  <a href="https://neyraz.github.io/paper-radar/"><b>Open the app</b></a>
+  <a href="https://neyraz.github.io/pubnex/"><b>Open the app</b></a>
 </p>
 
-![Paper Radar showing recent preprints and journal articles](screenshot.png)
+![PubNEX showing recent preprints and journal articles](screenshot.png)
 
 ## What it does
 
-Paper Radar collects papers posted or published in a time window you choose (the last 2, 7, 14 or 30 days, or your own dates). It keeps the ones that match your topics and shows them as a reading list.
+PubNEX collects papers posted or published in a time window you choose (the last 2, 7, 14 or 30 days, or your own dates). It keeps the ones that match your topics and shows them as a reading list.
 
 - **Preprints** come from bioRxiv, and optionally from medRxiv (infectious diseases).
 - **Journal articles** come from PubMed, through the Europe PMC search service.
@@ -27,14 +29,15 @@ Paper Radar collects papers posted or published in a time window you choose (the
 - **Sorting and filtering:** sort by newest or best match, filter by topic or by type (preprints or journal articles), and search within the results.
 - **Export:** download the list as a CSV file (opens in Excel), copy it as text, or copy a citation for a single paper.
 - **Display:** a light/dark theme switch and a settings panel you can hide.
+- **Phones and tablets:** on smaller screens, settings slide in from the side (tap the round cog button), and buttons are sized for fingers.
 
 ## How to use it
 
-**Online:** open <https://neyraz.github.io/paper-radar/>.
+**Online:** open <https://neyraz.github.io/pubnex/>.
 
 **Offline copy:** download `index.html` and double-click it. It opens in your web browser (Chrome, Edge, Firefox or Safari). The app still needs an internet connection to fetch papers.
 
-The app starts a search as soon as it opens. Click **Show settings** to change the time window, sources, subject areas or keywords, then click **Fetch papers**.
+The app starts a search as soon as it opens. Click the **cog** button to change the time window, sources, subject areas or keywords, then click **Fetch papers**.
 
 ### Keyword tips
 
@@ -72,7 +75,7 @@ Your settings, stars and read marks are saved only in your own browser (in `loca
 
 ## Credits
 
-Preprint data comes from bioRxiv and medRxiv (Cold Spring Harbor Laboratory). Journal data comes from Europe PMC (EMBL-EBI) and PubMed (NLM). Paper Radar isn't affiliated with any of these services. Please follow each paper's own licence when you reuse its content.
+Preprint data comes from bioRxiv and medRxiv (Cold Spring Harbor Laboratory). Journal data comes from Europe PMC (EMBL-EBI) and PubMed (NLM). PubNEX isn't affiliated with any of these services. Please follow each paper's own licence when you reuse its content.
 
 ## Licence
 

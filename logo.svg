@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Paper Radar logo: an open book under a desk lamp">
-  <rect width="64" height="64" rx="14" fill="#f7f1ff"/>
-  <!-- light from the lamp onto the book -->
-  <path d="M19 17 L31 27 L42 44 L5 44 Z" fill="#ffd84d" opacity=".55"/>
-  <!-- lamp arm, joints and base -->
-  <path d="M37 13 L47 31 L52 51" fill="none" stroke="#5b2a86" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="47" cy="31" r="2.6" fill="#5b2a86"/>
-  <circle cx="37" cy="13" r="2.6" fill="#5b2a86"/>
-  <rect x="43" y="50" width="17" height="6" rx="3" fill="#5b2a86"/>
-  <!-- lamp shade and bulb -->
-  <path d="M32 8 L40 15 L31 27 L19 17 Z" fill="#c2255c"/>
-  <circle cx="25" cy="22.5" r="2.4" fill="#fff3b0"/>
-  <!-- open book -->
-  <path d="M4 45 L23 47.5 L42 45 L42 56 L23 58 L4 56 Z" fill="#5b2a86"/>
-  <path d="M6 43 Q15 40 23 44 L23 55 Q15 51.5 6 54 Z" fill="#ffffff" stroke="#5b2a86" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M23 44 Q31 40 40 43 L40 54 Q31 51.5 23 55 Z" fill="#ffffff" stroke="#5b2a86" stroke-width="1.4" stroke-linejoin="round"/>
-  <path d="M9 46.5 Q14.5 45 20 47.5 M9 49.5 Q14.5 48 20 50.5 M26 47.5 Q31.5 45 37 46.5 M26 50.5 Q31.5 48 37 49.5" fill="none" stroke="#b9a6d3" stroke-width="1.1" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PubNEX logo: a lit torch rising from an open book">
+  <defs>
+    <linearGradient id="pnxFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f5e"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+    <linearGradient id="pnxHandle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+  </defs>
+  <!-- book: cover, coloured page edges, white pages -->
+  <path d="M4 31 Q18 29.5 32 35 Q46 29.5 60 31 L60 54 Q46 52 32 57.5 Q18 52 4 54 Z" fill="#2563eb"/>
+  <path d="M6 29 Q19 27.5 31 33.5 L31 54 Q19 49.5 6 51.5 Z" fill="#14b8a6"/>
+  <path d="M58 29 Q45 27.5 33 33.5 L33 54 Q45 49.5 58 51.5 Z" fill="#a855f7"/>
+  <path d="M8.5 26.5 Q20.5 25 31 31.5 L31 51.5 Q20.5 46.5 8.5 48.5 Z" fill="#fff" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M55.5 26.5 Q43.5 25 33 31.5 L33 51.5 Q43.5 46.5 55.5 48.5 Z" fill="#fff" stroke="#1e293b" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M12 31 Q18 30 24 32.5 M12 35 Q18 34 24.5 36.5 M12 39 Q18 38 25 40.5 M12 43 Q18 42 25.5 44.5" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M52 31 Q46 30 40 32.5 M52 35 Q46 34 39.5 36.5 M52 39 Q46 38 39 40.5 M52 43 Q46 42 38.5 44.5" fill="none" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- torch -->
+  <path d="M28.2 24.5 L35.8 24.5 L32 50 Z" fill="url(#pnxHandle)" stroke="#1e293b" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M24.5 20.5 L39.5 20.5 L37 25 L27 25 Z" fill="#fbbf24" stroke="#1e293b" stroke-width="1.1" stroke-linejoin="round"/>
+  <!-- flame -->
+  <path d="M32 2 C34 7 41 10 40.5 16 C40.2 19 37.5 20.6 32 20.6 C26.5 20.6 23.8 19 23.5 16 C23.2 11.5 27.5 10 28.5 5.5 C30.5 8 30.8 10.5 31.2 12.5 C32.8 9.5 33 6 32 2 Z" fill="url(#pnxFlame)"/>
+  <path d="M32 9.5 C33.5 12.5 36.6 14.5 35.9 17.5 C35.5 19.3 34 20.4 32 20.4 C30 20.4 28.5 19.4 28.2 17.6 C27.9 15.6 29.6 14.4 30.2 12.4 C31.2 13.8 31.4 12 32 9.5 Z" fill="#ffe066"/>
 </svg>
